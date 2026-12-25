@@ -11,18 +11,19 @@ Thanks for your interest in contributing. This file is the short human-facing ch
 
 ## Change Checklist
 
+See [`Local Development`](./README.md#local-development) for prerequisites.
+
 1. Make the source change in the relevant canonical file or directory, such as `plugins/`, `rules/`, `scripts/`, docs, tests, or `.github/`.
 2. Update `agentry.json` when plugin membership, component metadata, rules, references, or plugin versions change.
 3. For extension changes, bump only the affected plugin `version`. Bump the top-level project `version` only in explicit release-prep PRs. See [`README.md#versioning`](./README.md#versioning).
 4. Regenerate derived packaging after manifest or extension changes:
    ```bash
-   python3 scripts/agentry.py generate
+   just generate
    ```
 5. Update the top-level `README.md` or relevant plugin `README.md` when user-facing commands, plugins, skills, rules, or workflows change.
 6. Validate before opening a PR:
    ```bash
-   python3 scripts/agentry.py validate
-   python3 -m unittest discover scripts/tests
+   just check
    ```
 
 For release-prep PRs, also update `CHANGELOG.md` with `git-cliff --tag vX.Y.Z --output CHANGELOG.md`.

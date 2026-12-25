@@ -29,15 +29,14 @@ When changing extensions or plugin membership:
 1. Edit the canonical content: skills, agents, and commands under `plugins/<plugin>/`; rules under `rules/`.
 2. Update `agentry.json` for added, removed, or renamed components, plugin metadata, rules associations, `skillReferences`, and the changed plugin's SemVer `version`.
 3. Do not bump the top-level project release `version` in ordinary change PRs. Bump it only in explicit release-prep PRs, following `README.md#versioning`.
-4. Regenerate packaging with `python3 scripts/agentry.py generate`.
+4. Regenerate packaging with `just generate`.
 5. Keep user-facing docs in sync:
    - update the top-level `README.md` for catalog-wide install, plugin list, plugin version table entries, versioning, or workflow changes;
    - update `plugins/<plugin>/README.md` for plugin-specific purpose, install guidance, component table, or workflow changes.
 6. In release-prep PRs only, update `CHANGELOG.md` with `git-cliff --tag vX.Y.Z --output CHANGELOG.md`.
 7. Validate with:
    ```bash
-   python3 scripts/agentry.py validate
-   python3 -m unittest discover scripts/tests
+   just check
    ```
 
 Plugin README files should stay concise: purpose, when to install, component table, and install commands that distinguish direct marketplace installs from `scripts/agentry.py`.
