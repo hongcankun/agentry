@@ -107,13 +107,16 @@ For agent-extension changes, install [`agentry-authoring`](./plugins/agentry-aut
 - [`rules/`](./rules) — tool-agnostic rules, organized by topic; associated with plugins via the manifest.
 - [`scripts/agentry.py`](./scripts/agentry.py) — maintenance CLI: `install`/`status`/`uninstall` selected plugin components into a tool's directories, report the manifest with `inventory`, and `generate` per-tool packaging from the manifest.
 - [`scripts/tests/`](./scripts/tests) — stdlib-only (`unittest`) tests for `scripts/agentry.py`.
+- [`justfile`](./justfile) — shared maintenance tasks for local development and CI.
 
-Regenerate generated packaging after manifest or extension changes, or validate the repository before opening a PR:
+Local maintenance requires Python 3 and [`just`](https://github.com/casey/just#installation).
+
+Regenerate packaging after manifest or extension changes, and run the repository checks before opening a PR:
 
 ```bash
-python3 scripts/agentry.py generate          # regenerate all packaging (or pass claude/trae)
-python3 scripts/agentry.py generate --check  # verify generated packaging is current
-python3 scripts/agentry.py validate          # run repository consistency checks
+just                # list available tasks
+just generate       # regenerate packaging and derived skill references
+just check          # run packaging validation and maintenance CLI tests
 ```
 
 ## Versioning
