@@ -50,3 +50,18 @@ inventory:
 
 # Run all required repository checks.
 check: check-static check-packaging check-tests check-coverage
+
+# Prepare release files and run repository checks.
+[script("sh", "-eu")]
+prepare-release version: _require-dev
+    temporary=$(mktemp)
+    trap 'rm -f "$temporary"' EXIT
+    {{ quote(require("jq")) }} --arg version {{ quote(version) }} '
+      if ($version | test("\\A(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\z")) then
+        .version = $version
+      else error("Expected release version X.Y.Z without a v prefix.") end
+    ' agentry.json > "$temporary"
+    cat "$temporary" > agentry.json
+    just generate
+    {{ quote(require("git-cliff")) }} --tag {{ quote("v" + version) }} --output CHANGELOG.md
+    just check

@@ -15,55 +15,145 @@
       "description": "Code review, integrated review orchestration, test-engineering, review publishing, and specialist subagents that catch correctness, security, maintainability, and test-quality issues with actionable guidance.",
       "version": "0.13.3",
       "category": "code-quality",
-      "keywords": ["code-review", "testing", "test-engineering", "coverage", "security", "subagent", "code-style"],
-      "skills": ["code-review", "test-engineering", "review-publishing", "integrated-review"],
-      "agents": ["code-reviewer", "test-engineer"],
-      "commands": ["review-code", "review-pr", "improve-tests", "run-quality-gate", "publish-review"],
-      "rules": ["code-quality/code-review.md", "code-quality/code-style.md", "code-quality/testing.md"],
-      "skillReferences": { "code-review": ["code-quality/code-style.md"] }
+      "keywords": [
+        "code-review",
+        "testing",
+        "test-engineering",
+        "coverage",
+        "security",
+        "subagent",
+        "code-style"
+      ],
+      "skills": [
+        "code-review",
+        "test-engineering",
+        "review-publishing",
+        "integrated-review"
+      ],
+      "agents": [
+        "code-reviewer",
+        "test-engineer"
+      ],
+      "commands": [
+        "review-code",
+        "review-pr",
+        "improve-tests",
+        "run-quality-gate",
+        "publish-review"
+      ],
+      "rules": [
+        "code-quality/code-review.md",
+        "code-quality/code-style.md",
+        "code-quality/testing.md"
+      ],
+      "skillReferences": {
+        "code-review": [
+          "code-quality/code-style.md"
+        ]
+      }
     },
     {
       "name": "agentry-security",
       "description": "Security audit skill that runs a threat-driven review of code: maps the attack surface and trust boundaries, hunts vulnerability classes (injection, auth/authz flaws, SSRF, secrets, weak crypto, and more), rates findings by likelihood and impact, and reports exploit scenarios with concrete remediations.",
       "version": "0.4.3",
       "category": "security",
-      "keywords": ["security", "audit", "vulnerability", "threat-model", "appsec"],
-      "skills": ["security-audit"],
-      "agents": ["security-auditor"],
-      "commands": ["audit-security"],
-      "rules": ["security/security-audit.md"]
+      "keywords": [
+        "security",
+        "audit",
+        "vulnerability",
+        "threat-model",
+        "appsec"
+      ],
+      "skills": [
+        "security-audit"
+      ],
+      "agents": [
+        "security-auditor"
+      ],
+      "commands": [
+        "audit-security"
+      ],
+      "rules": [
+        "security/security-audit.md"
+      ]
     },
     {
       "name": "agentry-git",
       "description": "Git workflow and Conventional Commits skills for branching, merging, rebasing, pull requests, releases, and well-formed commit messages.",
       "version": "0.6.6",
       "category": "vcs",
-      "keywords": ["git", "commits", "conventional-commits", "workflow"],
-      "skills": ["git-workflow", "conventional-commits"],
+      "keywords": [
+        "git",
+        "commits",
+        "conventional-commits",
+        "workflow"
+      ],
+      "skills": [
+        "git-workflow",
+        "conventional-commits"
+      ],
       "agents": [],
-      "commands": ["prepare-commit", "prepare-pr", "finish-pr", "prepare-release", "publish-release"],
-      "rules": ["vcs/conventional-commits.md", "vcs/git-workflow.md"]
+      "commands": [
+        "prepare-commit",
+        "prepare-pr",
+        "finish-pr",
+        "prepare-release",
+        "publish-release"
+      ],
+      "rules": [
+        "vcs/conventional-commits.md",
+        "vcs/git-workflow.md"
+      ]
     },
     {
       "name": "agentry-authoring",
       "description": "Authoring skills and review support for building AI agent extensions: create and review skills, subagents, commands, rules, prompt templates, and plugins/marketplaces that follow open agent conventions.",
       "version": "0.5.3",
       "category": "authoring",
-      "keywords": ["skills", "subagents", "commands", "rules", "prompts", "plugins", "content-review"],
-      "skills": ["skill-authoring", "subagent-authoring", "command-authoring", "rule-authoring", "prompt-template-authoring", "plugin-authoring", "authoring-review"],
-      "agents": ["authoring-reviewer"],
-      "commands": ["review-authoring"],
-      "rules": ["authoring/authoring-review.md"]
+      "keywords": [
+        "skills",
+        "subagents",
+        "commands",
+        "rules",
+        "prompts",
+        "plugins",
+        "content-review"
+      ],
+      "skills": [
+        "skill-authoring",
+        "subagent-authoring",
+        "command-authoring",
+        "rule-authoring",
+        "prompt-template-authoring",
+        "plugin-authoring",
+        "authoring-review"
+      ],
+      "agents": [
+        "authoring-reviewer"
+      ],
+      "commands": [
+        "review-authoring"
+      ],
+      "rules": [
+        "authoring/authoring-review.md"
+      ]
     },
     {
       "name": "agentry-docs",
       "description": "Lightweight documentation authoring for software repositories, currently focused on accurate README creation and maintenance.",
       "version": "0.3.2",
       "category": "documentation",
-      "keywords": ["readme", "documentation"],
-      "skills": ["readme-authoring"],
+      "keywords": [
+        "readme",
+        "documentation"
+      ],
+      "skills": [
+        "readme-authoring"
+      ],
       "agents": [],
-      "commands": ["update-readme"],
+      "commands": [
+        "update-readme"
+      ],
       "rules": []
     },
     {
@@ -71,10 +161,28 @@
       "description": "Author and triage collaboration artifacts across the change lifecycle: change requests (feature requests, bug reports, refactor proposals) that frame the Why, and design proposals or RFCs that answer the How, for work carried out by humans or AI agents.",
       "version": "0.2.3",
       "category": "collaboration",
-      "keywords": ["change-request", "feature-request", "bug-report", "issue", "triage", "design-proposal", "rfc", "design-doc", "collaboration"],
-      "skills": ["change-request", "design-proposal"],
+      "keywords": [
+        "change-request",
+        "feature-request",
+        "bug-report",
+        "issue",
+        "triage",
+        "design-proposal",
+        "rfc",
+        "design-doc",
+        "collaboration"
+      ],
+      "skills": [
+        "change-request",
+        "design-proposal"
+      ],
       "agents": [],
-      "commands": ["draft-change-request", "triage-change-request", "draft-design-proposal", "triage-design-proposal"],
+      "commands": [
+        "draft-change-request",
+        "triage-change-request",
+        "draft-design-proposal",
+        "triage-design-proposal"
+      ],
       "rules": []
     }
   ]

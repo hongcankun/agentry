@@ -33,7 +33,7 @@ When changing extensions or plugin membership:
 5. Keep user-facing docs in sync:
    - update the top-level `README.md` for catalog-wide install, plugin list, plugin version table entries, versioning, or workflow changes;
    - update `plugins/<plugin>/README.md` for plugin-specific purpose, install guidance, component table, or workflow changes.
-6. In release-prep PRs only, update `CHANGELOG.md` with `git-cliff --tag vX.Y.Z --output CHANGELOG.md`.
+6. In release-prep PRs only, run `just prepare-release X.Y.Z` to update the top-level project version, regenerate packaging and `CHANGELOG.md`, and run the checks.
 7. Validate with:
    ```bash
    just check
