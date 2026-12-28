@@ -10,6 +10,7 @@ Help select and apply a git workflow: branching strategy, commit and pull reques
 ## When to use
 
 Use this skill when the task is to:
+
 - choose or set up a branching strategy for a project or team;
 - structure feature work, commits, or pull requests;
 - decide between merge and rebase, or perform either safely;

@@ -38,6 +38,7 @@ If the change scope, base branch, authorization for security review, or expected
 ## Output
 
 Return:
+
 - the gate scope and base/target used;
 - a concise change summary in your own words;
 - consolidated findings grouped by severity, each with `file:line` or component, problem, impact, source track, and suggested fix;

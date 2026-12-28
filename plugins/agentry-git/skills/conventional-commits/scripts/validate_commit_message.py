@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
 import argparse
 import re
-import sys
 
 # Valid types (common ones from Conventional Commits)
-VALID_TYPES = {
-    "feat", "fix", "docs", "style", "refactor", "perf", "test", "chore",
-    "build", "ci", "revert"
-}
+VALID_TYPES = {"feat", "fix", "docs", "style", "refactor", "perf", "test", "chore", "build", "ci", "revert"}
 
 # Regex for Conventional Commits (v1.0.0) - matches the first line (type/scope/breaking/description)
 CONVENTIONAL_COMMITS_REGEX = re.compile(
@@ -117,7 +113,9 @@ def validate_commit_message(commit_message: str) -> bool:
     # Validate footers
     for token, _ in footers:
         if token != "BREAKING CHANGE" and " " in token:
-            print(f"❌ Invalid footer token '{token}'. Footer tokens must use '-' instead of spaces (except BREAKING CHANGE).")
+            print(
+                f"❌ Invalid footer token '{token}'. Footer tokens must use '-' instead of spaces (except BREAKING CHANGE)."
+            )
             return False
 
     # Check if there's a breaking change (either in the prefix or in a footer)

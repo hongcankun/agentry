@@ -4,7 +4,7 @@ Versioning, tagging, and changelog guidance.
 
 ## Semantic Versioning
 
-Use `MAJOR.MINOR.PATCH` (see https://semver.org/). Project-relevant decisions:
+Use `MAJOR.MINOR.PATCH` (see <https://semver.org/>). Project-relevant decisions:
 
 - Append pre-release and build metadata when needed, e.g. `1.4.0-rc.1`; pre-releases sort below their final release.
 - Match the tag prefix to the version (see Tagging).
@@ -13,7 +13,7 @@ Use `MAJOR.MINOR.PATCH` (see https://semver.org/). Project-relevant decisions:
 
 Create annotated tags so the tag carries a message and author:
 
-```
+```text
 git tag -a v1.4.0 -m "Release 1.4.0"
 git push origin v1.4.0
 ```
@@ -27,13 +27,13 @@ git push origin v1.4.0
 
 A short tag message is enough for small releases when detailed notes live in a pull request, hosted release, or changelog:
 
-```
+```text
 Release v1.4.2
 ```
 
 Add a body when the tag should carry standalone release context, or when the release includes breaking changes, migrations, compatibility notes, security fixes, or multiple user-visible changes:
 
-```
+```text
 Release v1.4.2
 
 - Fix CLI install path detection on macOS.

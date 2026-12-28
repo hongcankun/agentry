@@ -8,6 +8,7 @@ description: Create, update, or review plugins and plugin marketplaces for AI co
 Create, update, or review **plugins** and **plugin marketplaces** for AI coding tools. A plugin is an installable package that bundles components — skills, subagents, slash commands, hooks, MCP servers, and (tool-dependent) model and tool-permission config — so they can be shared and versioned. A marketplace is a catalog that distributes plugins. Across tools (Claude Code, Trae CLI, and others), a plugin is a directory of component folders plus a manifest, and a marketplace is a `marketplace.json` catalog; the manifest file, catalog location, and a few fields differ per tool.
 
 Follow these principles:
+
 - Give each plugin a coherent theme; bundle components that are installed and used together.
 - Keep the manifest minimal and accurate: name, description, and version are what users see and pin to.
 - Put component directories (`skills/`, `agents/`, …) at the plugin root; keep only the manifest inside the tool's `.<tool>-plugin/` directory.
@@ -16,6 +17,7 @@ Follow these principles:
 ## When to use
 
 Use this skill when the task is to:
+
 - create a new plugin from a set of skills, subagents, or other components;
 - create or extend a marketplace catalog that distributes plugins;
 - update an existing plugin's manifest, components, or version, or a marketplace's entries;
@@ -24,6 +26,7 @@ Use this skill when the task is to:
 ## Expected input
 
 Provide as much of the following as available:
+
 - which AI tool the plugin targets (Claude Code, Trae CLI, ...);
 - the components the plugin should bundle (skills, subagents, commands, hooks, MCP servers, models);
 - the plugin's name, description, and intended version;
@@ -54,6 +57,7 @@ Detect the **target tool** (Claude Code, Trae CLI, ...) from existing plugin or 
 ### 2. Define the plugin boundary
 
 For a plugin, clarify:
+
 - the theme that ties its components together;
 - which components it bundles and which it deliberately leaves out;
 - whether it has associated rules and, if so, how they will be installed.
@@ -86,6 +90,7 @@ traecli plugin validate --path ./<plugin-dir>
 ```
 
 At minimum confirm:
+
 - the manifest is valid and the plugin name is unique and kebab-case;
 - component directories are at the plugin root and recognized by the tool's validator;
 - the marketplace catalog is at the correct location with each `source` resolvable;
@@ -95,6 +100,7 @@ At minimum confirm:
 ## References
 
 Read these files when needed:
+
 - `references/plugin-conventions.md` — per-tool plugin manifest, marketplace catalog location and schema, bundleable components, and install/validate commands for Claude Code and Trae CLI.
 - `references/plugin-review-checklist.md` — checklist for reviewing plugin and marketplace files.
 - `assets/plugin-manifest-template.json` — starting template for a single plugin manifest.

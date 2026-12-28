@@ -5,14 +5,14 @@ argument-hint: "[the accepted change, problem, or design to propose]"
 
 # Draft Design Proposal
 
-Use this command when the user wants to turn an accepted change request (or a known, agreed problem) into a clear design proposal that answers *how* to build it.
+Use this command when the user wants to turn an accepted change request (or a known, agreed problem) into a clear design proposal that answers _how_ to build it.
 
 ## Inputs
 
 - `[the accepted change, problem, or design to propose]`: The accepted change request or problem the design answers, plus any known approach, constraints, or alternatives. If omitted, ask the user what accepted change the design should address.
 - Selected files, the linked request, architecture notes, or prior discussion may be treated as source context when the tool provides them.
 
-If no accepted change request stands behind the input, flag that the *Why* is unvalidated and consider settling the change request upstream first; do not re-justify the need here.
+If no accepted change request stands behind the input, flag that the _Why_ is unvalidated and consider settling the change request upstream first; do not re-justify the need here.
 
 ## Workflow
 

@@ -14,7 +14,7 @@
 
 (Restate the core of the accepted change request — the problem and the desired outcome — and link it under **Answers** above. Recap, do not re-argue: whether to do the work is already decided. Just enough for a reader to evaluate the design without opening the request.)
 
-**Non-goals:** (what this design explicitly does *not* aim to do — aims deliberately left out of scope, distinct from what the change technically touches. Keep the design from quietly sprawling.)
+**Non-goals:** (what this design explicitly does _not_ aim to do — aims deliberately left out of scope, distinct from what the change technically touches. Keep the design from quietly sprawling.)
 
 ## Current State
 
@@ -33,7 +33,7 @@
 
 ## Drawbacks
 
-(The costs and downsides of the *chosen* approach — not the roads not taken, but the price of the road taken. Complexity added, constraints imposed, debt incurred. State them plainly; every design has some.)
+(The costs and downsides of the _chosen_ approach — not the roads not taken, but the price of the road taken. Complexity added, constraints imposed, debt incurred. State them plainly; every design has some.)
 
 ## Prior Art
 

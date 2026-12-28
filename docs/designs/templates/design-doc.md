@@ -1,12 +1,12 @@
 <!-- Lightweight Agentry design doc template. Copy this file to ../<id>-<short-kebab-title>.md, assign the next ID from ../README.md, fill each section, and delete guidance in parentheses. Use this tier for a medium, mostly-reversible change with one or two real alternatives. For a small, reversible change, skip the template and write an inline note directly in the issue or PR. -->
 
-# Design <id>: <Title>
+# Design (id): (Title)
 
-- **ID:** <id>
+- **ID:** (id)
 - **Form:** Design Doc
 - **Status:** Draft
-- **Answers:** <link to the accepted change request / issue this designs>
-- **Author(s):** <names>
+- **Answers:** (link to the accepted change request / issue this designs)
+- **Author(s):** (names)
 
 ## Summary
 
@@ -16,7 +16,7 @@
 
 (One or two sentences: the core of the accepted change request, including the problem and desired outcome. Link the request under **Answers** above. Recap, do not re-justify.)
 
-**Non-goals:** (what this design does *not* aim to do: aims left out of scope to keep it from sprawling.)
+**Non-goals:** (what this design does _not_ aim to do: aims left out of scope to keep it from sprawling.)
 
 ## Proposed Design
 

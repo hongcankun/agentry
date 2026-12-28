@@ -8,6 +8,7 @@ description: Coordinate a multi-track review of a bounded change and synthesize 
 Coordinate a professional review of a bounded change and synthesize the results into one coherent assessment. This skill can be used directly or by command workflows that need scoped review planning, specialist delegation, validation evidence, consolidated findings, and a verdict.
 
 Use it when the user wants:
+
 - a combined assessment of a local change, branch, commit range, PR/MR, selected files, or pasted diff;
 - a pre-merge or pre-release gate covering multiple review concerns;
 - consolidated review findings that can be used in summaries, gates, or review-surface publication;
@@ -16,6 +17,7 @@ Use it when the user wants:
 ## Inputs
 
 Gather as much of the following as available:
+
 - the review target: local changes, branch, commit range, PR/MR URL or number, files, or pasted diff;
 - the base and head revisions when reviewing a branch, range, or review surface;
 - the change intent: PR description, issue, commit message, release note, or user summary;
@@ -29,6 +31,7 @@ If the scope, base revision, review target, or authorization for security assess
 ### 1. Establish the assessment scope
 
 Resolve the exact change once:
+
 - for local work, inspect repository state and determine changed files with `git status --short --branch` and the relevant `git diff` command;
 - for a branch or commit range, identify the base/target and inspect the range diff;
 - for a PR/MR, read its metadata, description, changed files, diff, and review-version metadata when platform tools are available;
@@ -39,6 +42,7 @@ Record the base/head, changed areas, explicit exclusions, and any scope ambiguit
 ### 2. Build the review plan
 
 Identify the aspects that actually need coverage for this change. Consider:
+
 - correctness, API contracts, data migrations, compatibility, error handling, performance, and maintainability;
 - security-sensitive boundaries such as auth/authz, untrusted input, database queries, file or network access, secrets, cryptography, payments, and dependency risk;
 - test adequacy, regression coverage, failing or flaky tests, fixtures, coverage risk, and the validation plan;
@@ -53,11 +57,13 @@ Choose track depth by risk. Do not force equal effort into every track when the 
 Use the following available specialist capabilities. If any are unavailable, continue with the remaining tracks and report the coverage gap.
 
 When subagent delegation is available, delegate applicable tracks in parallel and give each subagent the same scope summary:
+
 - `code-reviewer`: correctness, maintainability, performance, readability, error handling, regression risk, and engineering fit;
 - `security-auditor` from `agentry-security`, when installed: security-sensitive boundaries, threat paths, untrusted inputs, auth/authz, dangerous sinks, secrets, dependency risk, and concrete exploitability;
 - `test-engineer`: test adequacy, missing behavior cases, flaky or failing tests, coverage risk, and practical validation strategy.
 
 When subagents are unavailable, follow the appropriate skills directly when available:
+
 - `code-review` for general code quality and correctness;
 - `security-audit` from `agentry-security` when security is primary or materially relevant;
 - `test-engineering` for test coverage, test quality, and validation planning.
@@ -71,6 +77,7 @@ Keep reviewer-run validation separate from platform-owned CI status. Include pla
 ### 5. Consolidate findings
 
 Merge specialist results into one finding set:
+
 - deduplicate overlapping findings by root cause, failure mode, affected component, and remediation;
 - keep the highest justified severity for each issue;
 - distinguish confirmed findings from residual risks, missing evidence, degraded coverage, and hardening opportunities;
@@ -89,6 +96,7 @@ Do not inflate findings or invent issues. A clean integrated review is valid.
 ## Output
 
 Return:
+
 - scope, base/head, changed areas, and any exclusions or ambiguity;
 - the review plan: selected tracks, skipped tracks, and why;
 - a concise change summary in your own words;

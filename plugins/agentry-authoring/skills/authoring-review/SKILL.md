@@ -10,6 +10,7 @@ Review AI agent extension content and its supporting documentation as portable p
 ## When to use
 
 Use this skill when asked to review, audit, or quality-check:
+
 - skills, commands, rules, subagents, prompt templates, plugin manifests, or marketplace metadata;
 - README files, contributor guides, project instructions, or other docs that describe extension behavior, install paths, workflows, or packaging;
 - cross-artifact changes where the same behavior is described in multiple places.
@@ -29,6 +30,7 @@ Implementation behavior, security risk, and test adequacy are outside this skill
 ## Output
 
 Return a self-contained review with:
+
 - the review scope and authoring surfaces inspected;
 - findings grouped by severity, each with `file:line`, problem, impact, and suggested fix;
 - a brief cross-artifact alignment summary;

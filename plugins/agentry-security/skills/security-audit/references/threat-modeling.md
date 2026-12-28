@@ -46,7 +46,7 @@ Enumerate every place untrusted input or action enters. Each is a starting node 
 
 The core technique: follow untrusted data from a **source** (entry point) to a **sink** (where it causes effect) and check every guard in between.
 
-```
+```text
 source (untrusted input) → transformations/guards → sink (query, command, path, response, auth decision)
 ```
 

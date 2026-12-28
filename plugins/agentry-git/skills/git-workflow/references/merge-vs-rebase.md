@@ -25,7 +25,7 @@ Decide how to integrate one branch into another.
 
 If you must update a pushed branch that is solely yours after rebasing, use:
 
-```
+```text
 git push --force-with-lease
 ```
 
@@ -33,7 +33,7 @@ git push --force-with-lease
 
 ## Typical rebase workflow
 
-```
+```text
 git checkout feature/login
 git fetch origin
 git rebase origin/main
@@ -44,13 +44,13 @@ git push --force-with-lease
 
 ## Decision summary
 
-| Situation                                   | Use     |
-| ------------------------------------------- | ------- |
-| Branch is shared / pushed / protected       | Merge   |
-| Integrating a finished feature into `main`  | Merge   |
-| Local-only branch, syncing with `main`      | Rebase  |
-| Tidying local commits before a PR           | Rebase  |
-| In doubt                                     | Merge   |
+| Situation                                  | Use    |
+| ------------------------------------------ | ------ |
+| Branch is shared / pushed / protected      | Merge  |
+| Integrating a finished feature into `main` | Merge  |
+| Local-only branch, syncing with `main`     | Rebase |
+| Tidying local commits before a PR          | Rebase |
+| In doubt                                   | Merge  |
 
 ## Squash on merge
 

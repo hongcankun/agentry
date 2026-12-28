@@ -8,6 +8,7 @@ description: Create, update, or review AI agent commands (reusable, user-invoked
 Create, update, or review **AI agent commands**: reusable command definitions that users invoke explicitly, often as slash commands, to run a focused agent workflow with optional arguments or selected context. Commands are usually Markdown files with YAML frontmatter or tool-specific metadata plus a prompt body. Their file locations, argument syntax, and namespacing differ by tool.
 
 Follow these principles:
+
 - Make each command a clear entry point for one repeatable workflow.
 - Prefer commands for explicit user-invoked workflows; use rules for always-on behavior and subagents for delegation.
 - Write invocation names and descriptions so users can discover the command quickly.
@@ -17,6 +18,7 @@ Follow these principles:
 ## When to use
 
 Use this skill when the task is to:
+
 - create a new command or slash command for an AI coding tool;
 - update a command's name, description, arguments, prompt body, or placement;
 - review command files for clarity, scope, metadata, portability, and overlap.
@@ -24,6 +26,7 @@ Use this skill when the task is to:
 ## Expected input
 
 Provide as much of the following as available:
+
 - which AI tool the command targets (Claude Code, Trae CLI, Cursor, Codex, ...);
 - the workflow the command should start and the user situations that should trigger it;
 - the invocation name, arguments, and any required selected files or context;
@@ -36,6 +39,7 @@ If details are missing, infer reasonable defaults from the request and project: 
 ## Command file conventions
 
 A command should have:
+
 - a stable kebab-case invocation name;
 - a concise description of what it does and when to use it;
 - a prompt body that states the workflow, inputs, constraints, and output contract;
@@ -43,6 +47,7 @@ A command should have:
 - correct placement for the target tool and scope.
 
 Commands can live in different places:
+
 - **Project scope** - version-controlled command files in the repo, shared with the team.
 - **User / global scope** - personal commands in the user's home config dir.
 - **Plugin scope** - command files under a plugin's `commands/` directory and distributed with that plugin.
@@ -60,6 +65,7 @@ For create/update work, locate related commands first so the new command fits th
 ### 2. Define the command boundary
 
 Clarify:
+
 - the workflow the command owns;
 - the exact user trigger and invocation name;
 - required arguments, optional arguments, and selected context;
@@ -82,6 +88,7 @@ If the command would need many unrelated modes, split it into separate commands 
 Check the result against `references/command-review-checklist.md`.
 
 At minimum confirm:
+
 - the name is kebab-case, discoverable, and not duplicated;
 - the command has one clear workflow and an explicit output contract;
 - arguments are documented and safe to omit when optional;
@@ -105,6 +112,7 @@ If no validator is available, do a manual review using `references/command-revie
 ## References
 
 Read these files when needed:
+
 - `references/command-conventions.md` - per-tool command directories, metadata, plugin placement, and validation commands.
 - `references/command-review-checklist.md` - checklist for reviewing command files.
 - `assets/command-template.md` - a starting template for a Markdown command definition.

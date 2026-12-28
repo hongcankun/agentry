@@ -17,12 +17,12 @@ Lightweight documentation authoring for software repositories, currently focused
 
 ## Components
 
-| Type | Components |
-| --- | --- |
-| Skills | [`readme-authoring`](./skills/readme-authoring/SKILL.md) |
-| Subagents | None |
-| Commands | [`update-readme`](./commands/update-readme.md) |
-| Rules | None |
+| Type      | Components                                               |
+| --------- | -------------------------------------------------------- |
+| Skills    | [`readme-authoring`](./skills/readme-authoring/SKILL.md) |
+| Subagents | None                                                     |
+| Commands  | [`update-readme`](./commands/update-readme.md)           |
+| Rules     | None                                                     |
 
 ## Install
 

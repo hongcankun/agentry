@@ -16,7 +16,6 @@ import importlib.util
 import io
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -113,8 +112,7 @@ class MarketplaceSourceTests(unittest.TestCase):
     def test_owner_and_name_used_when_repository_has_no_github_host(self):
         # Non-github-host URLs (e.g. internal Git, self-hosted) cannot be
         # parsed for owner/repo — fall back to the manifest's own fields.
-        manifest = {"repository": "https://git.corp.invalid/team/agentry",
-                    "owner": "example", "name": "agentry"}
+        manifest = {"repository": "https://git.corp.invalid/team/agentry", "owner": "example", "name": "agentry"}
         self.assertEqual(agentry.derive_marketplace_source(manifest), "example/agentry")
 
     def test_falls_back_to_owner_slash_name(self):
@@ -301,7 +299,9 @@ class GenerationBuilderTests(unittest.TestCase):
         self.assertEqual(agentry.strip_frontmatter(text), text)
 
     def test_strip_excluded_blocks_drops_between_markers(self):
-        body = "# Title\n\nHello.\n\n" + agentry.EXCLUDE_BEGIN + "\nRelated stuff\n" + agentry.EXCLUDE_END + "\n\nMore.\n"
+        body = (
+            "# Title\n\nHello.\n\n" + agentry.EXCLUDE_BEGIN + "\nRelated stuff\n" + agentry.EXCLUDE_END + "\n\nMore.\n"
+        )
         stripped = agentry.strip_excluded_blocks(body)
         self.assertIn("# Title", stripped)
         self.assertIn("Hello.", stripped)
@@ -684,7 +684,9 @@ class ArgparseTests(unittest.TestCase):
             self._parser().parse_args(["nope"])
 
     def test_component_accumulates(self):
-        args = self._parser().parse_args(["install", "--tool", "claude", "--component", "skills", "--component", "agents"])
+        args = self._parser().parse_args(
+            ["install", "--tool", "claude", "--component", "skills", "--component", "agents"]
+        )
         self.assertEqual(sorted(args.component), ["agents", "skills"])
 
     def test_plugin_accumulates(self):
@@ -696,9 +698,18 @@ class ArgparseTests(unittest.TestCase):
         self.assertEqual(args.component, ["all"])
 
     def test_inventory_parses_filters_and_output_flags(self):
-        args = self._parser().parse_args([
-            "inventory", "--plugin", "a", "--component", "skills", "--details", "--paths", "--json",
-        ])
+        args = self._parser().parse_args(
+            [
+                "inventory",
+                "--plugin",
+                "a",
+                "--component",
+                "skills",
+                "--details",
+                "--paths",
+                "--json",
+            ]
+        )
         self.assertEqual(args.command, "inventory")
         self.assertEqual(args.plugin, ["a"])
         self.assertEqual(args.component, ["skills"])
@@ -714,8 +725,9 @@ class ArgparseTests(unittest.TestCase):
 
 class RunToolCommandTests(unittest.TestCase):
     def test_dry_run_is_noop_without_side_effects(self):
-        ok, out, err = agentry.run_tool_command("/bin/definitely-not-a-real-binary",
-                                                ["anything"], dry_run=True, capture=True)
+        ok, out, err = agentry.run_tool_command(
+            "/bin/definitely-not-a-real-binary", ["anything"], dry_run=True, capture=True
+        )
         self.assertTrue(ok)
         self.assertEqual(out, "")
         self.assertEqual(err, "")
@@ -730,10 +742,10 @@ class RunToolCommandTests(unittest.TestCase):
         self.assertTrue(err)  # non-empty diagnostic string
 
     def test_capture_true_passes_capture_output_to_subprocess(self):
-        with mock.patch.object(subprocess, "run", return_value=mock.MagicMock(
-                returncode=0, stdout="out", stderr="err")) as sr:
-            ok, out, err = agentry.run_tool_command("/bin/echo", ["hi"],
-                                                    dry_run=False, capture=True)
+        with mock.patch.object(
+            subprocess, "run", return_value=mock.MagicMock(returncode=0, stdout="out", stderr="err")
+        ) as sr:
+            ok, out, err = agentry.run_tool_command("/bin/echo", ["hi"], dry_run=False, capture=True)
         sr.assert_called_once()
         self.assertTrue(sr.call_args.kwargs.get("capture_output"))
         self.assertTrue(ok)
@@ -741,10 +753,10 @@ class RunToolCommandTests(unittest.TestCase):
         self.assertEqual(err, "err")
 
     def test_capture_false_does_not_pass_capture_output(self):
-        with mock.patch.object(subprocess, "run", return_value=mock.MagicMock(
-                returncode=0, stdout=None, stderr=None)) as sr:
-            ok, out, err = agentry.run_tool_command("/bin/echo", ["hi"],
-                                                    dry_run=False, capture=False)
+        with mock.patch.object(
+            subprocess, "run", return_value=mock.MagicMock(returncode=0, stdout=None, stderr=None)
+        ) as sr:
+            ok, out, err = agentry.run_tool_command("/bin/echo", ["hi"], dry_run=False, capture=False)
         sr.assert_called_once()
         self.assertFalse(sr.call_args.kwargs.get("capture_output", False))
         self.assertTrue(ok)
@@ -838,8 +850,7 @@ class _FakeRepo:
                 p = self.rules_dir / rule
                 p.parent.mkdir(parents=True, exist_ok=True)
                 if not p.exists():
-                    p.write_text(f"---\ndescription: rule {rule}\n---\n\n# {rule}\n\nbody\n",
-                                 encoding="utf-8")
+                    p.write_text(f"---\ndescription: rule {rule}\n---\n\n# {rule}\n\nbody\n", encoding="utf-8")
         # Skill references (used by generate_skill_references) only apply if
         # a plugin declares them; add a tiny one so the generator produces output.
         self.manifest_dict["plugins"][0]["skillReferences"] = {"skill-one": ["code-quality/a.md"]}
@@ -900,8 +911,9 @@ class LoadManifestTests(unittest.TestCase):
         self.assertEqual(agentry.load_plugins(), self.repo.manifest_dict["plugins"])
 
     def test_select_plugins_all_when_none(self):
-        self.assertEqual(agentry.select_plugins(self.repo.manifest_dict["plugins"], None),
-                         self.repo.manifest_dict["plugins"])
+        self.assertEqual(
+            agentry.select_plugins(self.repo.manifest_dict["plugins"], None), self.repo.manifest_dict["plugins"]
+        )
 
     def test_select_plugins_specific_name(self):
         result = agentry.select_plugins(self.repo.manifest_dict["plugins"], "a")
@@ -967,20 +979,32 @@ class PromptTests(unittest.TestCase):
         streams["stdout"].flush.assert_called_once()
 
     def test_confirm_erases_wrapped_prompt_rows(self):
-        with self._redirect_tty(isatty=True) as streams, \
-                mock.patch("builtins.input", return_value=""), \
-                mock.patch.object(shutil, "get_terminal_size", return_value=os.terminal_size((20, 24))):
-            self.assertTrue(agentry.confirm("Use defaults (plugin: all · components: agents, commands, rules, skills · mode: copy)?", default=True))
+        with (
+            self._redirect_tty(isatty=True) as streams,
+            mock.patch("builtins.input", return_value=""),
+            mock.patch.object(shutil, "get_terminal_size", return_value=os.terminal_size((20, 24))),
+        ):
+            self.assertTrue(
+                agentry.confirm(
+                    "Use defaults (plugin: all · components: agents, commands, rules, skills · mode: copy)?",
+                    default=True,
+                )
+            )
         rows = int(streams["stdout"].write.call_args.args[0].removeprefix("\033[").split("F", 1)[0])
         self.assertGreater(rows, 1)
         streams["stdout"].flush.assert_called_once()
 
     def test_confirm_action_maps_all_variants(self):
         for user_input, expected in [
-            ("", "yes"), ("y", "yes"), ("yes", "yes"),
-            ("n", "no"), ("no", "no"),
-            ("a", "all"), ("all", "all"),
-            ("q", "none"), ("none", "none"),
+            ("", "yes"),
+            ("y", "yes"),
+            ("yes", "yes"),
+            ("n", "no"),
+            ("no", "no"),
+            ("a", "all"),
+            ("all", "all"),
+            ("q", "none"),
+            ("none", "none"),
         ]:
             with self._redirect_tty(isatty=False), mock.patch("builtins.input", return_value=user_input):
                 self.assertEqual(agentry.confirm_action("?"), expected)
@@ -1126,15 +1150,9 @@ class ReportRenderingTests(unittest.TestCase):
         args = _make_namespace(tool="trae")
         manifest = {"name": "test-agentry"}
         self.assertIsNone(agentry.marketplace_refresh_hint_line(args, manifest, None))
-        self.assertIsNone(
-            agentry.marketplace_refresh_hint_line(args, manifest, {"mkt_ok": False, "markets": set()})
-        )
-        self.assertIsNone(
-            agentry.marketplace_refresh_hint_line(args, manifest, {"mkt_ok": True, "markets": set()})
-        )
-        line = agentry.marketplace_refresh_hint_line(
-            args, manifest, {"mkt_ok": True, "markets": {"test-agentry"}}
-        )
+        self.assertIsNone(agentry.marketplace_refresh_hint_line(args, manifest, {"mkt_ok": False, "markets": set()}))
+        self.assertIsNone(agentry.marketplace_refresh_hint_line(args, manifest, {"mkt_ok": True, "markets": set()}))
+        line = agentry.marketplace_refresh_hint_line(args, manifest, {"mkt_ok": True, "markets": {"test-agentry"}})
         self.assertIn("traecli plugin marketplace upgrade test-agentry", line)
 
     def test_print_grouped_report_writes_all_states(self):
@@ -1154,8 +1172,9 @@ class ReportRenderingTests(unittest.TestCase):
             self.assertIn(token, joined)
 
     def test_print_header_returns_plan_and_label_width(self):
-        args = _make_namespace(tool="trae", plugin="a", component=["rules"],
-                               project_dir=Path(self._tmp.name), dry_run=True)
+        args = _make_namespace(
+            tool="trae", plugin="a", component=["rules"], project_dir=Path(self._tmp.name), dry_run=True
+        )
         plan, lw = agentry.print_header(args, Path(self._tmp.name), {"rules"}, "install")
         self.assertIsInstance(lw, int)
         self.assertGreater(lw, 0)
@@ -1202,7 +1221,10 @@ class InventoryTests(unittest.TestCase):
     def test_build_inventory_includes_paths(self):
         plugin = self.repo.manifest_dict["plugins"][0]
         report = agentry.build_inventory(
-            self.repo.manifest_dict, [plugin], {"skills", "commands", "rules"}, include_paths=True,
+            self.repo.manifest_dict,
+            [plugin],
+            {"skills", "commands", "rules"},
+            include_paths=True,
         )
         components = report["plugins"][0]["components"]
         self.assertEqual(components["skills"][0]["path"], "plugins/a/skills/skill-one")
@@ -1242,8 +1264,7 @@ class InventoryTests(unittest.TestCase):
                 "components": {c: 0 for c in agentry.COMPONENTS},
             },
         }
-        with mock.patch.object(agentry, "BRAND", "Downstream"), \
-                mock.patch("builtins.print") as pr:
+        with mock.patch.object(agentry, "BRAND", "Downstream"), mock.patch("builtins.print") as pr:
             agentry.print_inventory_summary(report, set(agentry.COMPONENTS))
         joined = "\n".join(str(c.args[0]) if c.args else "" for c in pr.call_args_list)
         self.assertIn("Inventory: Downstream", joined)
@@ -1377,10 +1398,12 @@ class DeliveryChannelTests(unittest.TestCase):
         ns = _make_namespace(tool=None, defaults=False)
         choices = iter(["trae", ["a", "b"], ["rules"]])
 
-        with mock.patch.object(sys.stdin, "isatty", return_value=True), \
-                mock.patch.object(sys.stdout, "isatty", return_value=True), \
-                mock.patch.object(agentry, "confirm", side_effect=[False, True]), \
-                mock.patch.object(agentry, "choose", side_effect=lambda *a, **kw: next(choices)):
+        with (
+            mock.patch.object(sys.stdin, "isatty", return_value=True),
+            mock.patch.object(sys.stdout, "isatty", return_value=True),
+            mock.patch.object(agentry, "confirm", side_effect=[False, True]),
+            mock.patch.object(agentry, "choose", side_effect=lambda *a, **kw: next(choices)),
+        ):
             components = agentry.resolve_selection(ns, [{"name": "a"}, {"name": "b"}], marketplace=False)
 
         self.assertEqual(ns.tool, "trae")
@@ -1392,10 +1415,12 @@ class DeliveryChannelTests(unittest.TestCase):
         ns = _make_namespace(tool="trae", defaults=False)
         choices = iter([["a", "b"], ["rules"]])
 
-        with mock.patch.object(sys.stdin, "isatty", return_value=True), \
-                mock.patch.object(sys.stdout, "isatty", return_value=True), \
-                mock.patch.object(agentry, "confirm", side_effect=[False, True]), \
-                mock.patch.object(agentry, "choose", side_effect=lambda *a, **kw: next(choices)) as choose:
+        with (
+            mock.patch.object(sys.stdin, "isatty", return_value=True),
+            mock.patch.object(sys.stdout, "isatty", return_value=True),
+            mock.patch.object(agentry, "confirm", side_effect=[False, True]),
+            mock.patch.object(agentry, "choose", side_effect=lambda *a, **kw: next(choices)) as choose,
+        ):
             components = agentry.resolve_selection(ns, [{"name": "a"}, {"name": "b"}], marketplace=False)
 
         self.assertEqual(ns.plugin, ["a", "b"])
@@ -1407,10 +1432,12 @@ class DeliveryChannelTests(unittest.TestCase):
         ns = _make_namespace(tool="trae", defaults=False)
         choices = iter([["all"], ["rules"]])
 
-        with mock.patch.object(sys.stdin, "isatty", return_value=True), \
-                mock.patch.object(sys.stdout, "isatty", return_value=True), \
-                mock.patch.object(agentry, "confirm", side_effect=[False, True]), \
-                mock.patch.object(agentry, "choose", side_effect=lambda *a, **kw: next(choices)):
+        with (
+            mock.patch.object(sys.stdin, "isatty", return_value=True),
+            mock.patch.object(sys.stdout, "isatty", return_value=True),
+            mock.patch.object(agentry, "confirm", side_effect=[False, True]),
+            mock.patch.object(agentry, "choose", side_effect=lambda *a, **kw: next(choices)),
+        ):
             components = agentry.resolve_selection(ns, [{"name": "a"}, {"name": "b"}], marketplace=False)
 
         self.assertIsNone(ns.plugin)
@@ -1447,20 +1474,19 @@ class PluginOrchestrationTests(unittest.TestCase):
             m.stdout = out
             m.stderr = ""
             return m
+
         return mock.patch.object(subprocess, "run", side_effect=fake_subprocess)
 
     def test_query_marketplaces_parses_list(self):
         out = "✓ test-agentry\n✓ other\n"
-        with mock.patch.object(agentry, "run_tool_command",
-                               return_value=(True, out, "")):
+        with mock.patch.object(agentry, "run_tool_command", return_value=(True, out, "")):
             ok, names = agentry.query_marketplaces("/bin/fake")
         self.assertTrue(ok)
         self.assertEqual(names, {"test-agentry", "other"})
 
     def test_query_installed_plugins_parses_name_and_origin(self):
         out = "✓ a\n    From marketplace: test-agentry\n✓ c\n    From local: /tmp/c\n"
-        with mock.patch.object(agentry, "run_tool_command",
-                               return_value=(True, out, "")):
+        with mock.patch.object(agentry, "run_tool_command", return_value=(True, out, "")):
             ok, installed = agentry.query_installed_plugins("/bin/fake")
         self.assertTrue(ok)
         self.assertEqual(installed["a"], "marketplace")
@@ -1478,8 +1504,7 @@ class PluginOrchestrationTests(unittest.TestCase):
         args = _make_namespace(tool="trae")
         manifest = self.repo.manifest_dict
         plugins = manifest["plugins"]
-        with mock.patch.object(agentry, "resolve_tool_binary", return_value=None), \
-                mock.patch("builtins.print"):
+        with mock.patch.object(agentry, "resolve_tool_binary", return_value=None), mock.patch("builtins.print"):
             snap = agentry.report_plugin_state(args, manifest, plugins)
         self.assertIsNone(snap["binary"])
         self.assertEqual(snap["markets"], set())
@@ -1496,9 +1521,12 @@ class PluginOrchestrationTests(unittest.TestCase):
             if "marketplace" in cmd_args:
                 return True, "✓ test-agentry\n", ""
             return True, "✓ a\n    From marketplace: test-agentry\n", ""
-        with mock.patch.object(agentry, "run_tool_command", side_effect=fake_run), \
-                mock.patch.object(agentry, "resolve_tool_binary", return_value="/bin/fake"), \
-                mock.patch("builtins.print"):
+
+        with (
+            mock.patch.object(agentry, "run_tool_command", side_effect=fake_run),
+            mock.patch.object(agentry, "resolve_tool_binary", return_value="/bin/fake"),
+            mock.patch("builtins.print"),
+        ):
             snap = agentry.report_plugin_state(args, manifest, plugins)
         self.assertIn("test-agentry", snap["markets"])
         self.assertIn("a", snap["installed"])
@@ -1510,9 +1538,11 @@ class PluginOrchestrationTests(unittest.TestCase):
         def fake_run(binary, cmd_args, dry_run, capture=False):
             return False, "", "failed"
 
-        with mock.patch.object(agentry, "run_tool_command", side_effect=fake_run), \
-                mock.patch.object(agentry, "resolve_tool_binary", return_value="/bin/fake"), \
-                mock.patch("builtins.print") as pr:
+        with (
+            mock.patch.object(agentry, "run_tool_command", side_effect=fake_run),
+            mock.patch.object(agentry, "resolve_tool_binary", return_value="/bin/fake"),
+            mock.patch("builtins.print") as pr,
+        ):
             snap = agentry.report_plugin_state(args, manifest, manifest["plugins"])
 
         self.assertFalse(snap["mkt_ok"])
@@ -1536,6 +1566,7 @@ class PluginOrchestrationTests(unittest.TestCase):
         def fake_run(binary, cmd_args, dry_run, capture=False):
             call_log.append(cmd_args)
             return True, "", ""
+
         with mock.patch.object(agentry, "run_tool_command", side_effect=fake_run):
             unresolved, rows = agentry.act_on_plugins_install(
                 args, manifest, plugins, interactive=False, action_width=15, state=snapshot
@@ -1571,10 +1602,10 @@ class PluginOrchestrationTests(unittest.TestCase):
             if cmd_args[:3] == ["plugin", "marketplace", "add"]:
                 snapshot["markets"].add(manifest["name"])
             return True, "", ""
+
         with mock.patch.object(agentry, "run_tool_command", side_effect=fake_run):
             unresolved, rows = agentry.act_on_plugins_install(
-                args, manifest, manifest["plugins"], interactive=False,
-                action_width=15, state=snapshot
+                args, manifest, manifest["plugins"], interactive=False, action_width=15, state=snapshot
             )
         self.assertEqual(unresolved, 0)
         joined = " ".join(" ".join(c) for c in commands)
@@ -1612,10 +1643,10 @@ class PluginOrchestrationTests(unittest.TestCase):
             # The fix must track readiness via the ``ready`` flag, not by
             # relying on the snapshot being mutated.
             return True, "", ""
+
         with mock.patch.object(agentry, "run_tool_command", side_effect=fake_run):
             unresolved, rows = agentry.act_on_plugins_install(
-                args, manifest, manifest["plugins"], interactive=False,
-                action_width=15, state=snapshot
+                args, manifest, manifest["plugins"], interactive=False, action_width=15, state=snapshot
             )
         self.assertEqual(unresolved, 0)
         joined = " ".join(" ".join(c) for c in commands)
@@ -1634,11 +1665,12 @@ class PluginOrchestrationTests(unittest.TestCase):
             "mkt_ok": True,
             "list_ok": True,
         }
-        with mock.patch.object(agentry, "orchestrate_confirm", return_value=False), \
-                mock.patch.object(agentry, "run_tool_command") as run:
+        with (
+            mock.patch.object(agentry, "orchestrate_confirm", return_value=False),
+            mock.patch.object(agentry, "run_tool_command") as run,
+        ):
             unresolved, rows = agentry.act_on_plugins_install(
-                args, manifest, manifest["plugins"], interactive=False,
-                action_width=15, state=snapshot
+                args, manifest, manifest["plugins"], interactive=False, action_width=15, state=snapshot
             )
         run.assert_not_called()
         self.assertEqual(unresolved, 1 + len(manifest["plugins"]))
@@ -1660,6 +1692,7 @@ class PluginOrchestrationTests(unittest.TestCase):
 
         def fake_run(binary, cmd_args, dry_run, capture=False):
             return False, "", "nope"
+
         with mock.patch.object(agentry, "run_tool_command", side_effect=fake_run):
             unresolved, rows = agentry.act_on_plugins_install(
                 args, manifest, plugins, interactive=False, action_width=15, state=snapshot
@@ -1680,8 +1713,7 @@ class PluginOrchestrationTests(unittest.TestCase):
         }
         with mock.patch.object(agentry, "run_tool_command") as run:
             unresolved, rows = agentry.act_on_plugins_install(
-                args, manifest, [manifest["plugins"][0]], interactive=False,
-                action_width=15, state=snapshot
+                args, manifest, [manifest["plugins"][0]], interactive=False, action_width=15, state=snapshot
             )
         run.assert_not_called()
         self.assertEqual(unresolved, 0)
@@ -1703,6 +1735,7 @@ class PluginOrchestrationTests(unittest.TestCase):
         def fake_run(binary, cmd_args, dry_run, capture=False):
             calls.append(list(cmd_args))
             return True, "", ""
+
         with mock.patch.object(agentry, "run_tool_command", side_effect=fake_run):
             unresolved, rows = agentry.act_on_plugins_uninstall(
                 args, manifest, plugins, interactive=False, action_width=15, state=snapshot
@@ -1736,6 +1769,7 @@ class PluginOrchestrationTests(unittest.TestCase):
         def fake_run(binary, cmd_args, dry_run, capture=False):
             calls.append(list(cmd_args))
             return True, "", ""
+
         with mock.patch.object(agentry, "run_tool_command", side_effect=fake_run):
             unresolved, rows = agentry.act_on_plugins_uninstall(
                 args, manifest, plugins, interactive=False, action_width=15, state=snapshot
@@ -1758,11 +1792,12 @@ class PluginOrchestrationTests(unittest.TestCase):
             "mkt_ok": True,
             "list_ok": True,
         }
-        with mock.patch.object(agentry, "orchestrate_confirm", return_value=False), \
-                mock.patch.object(agentry, "run_tool_command") as run:
+        with (
+            mock.patch.object(agentry, "orchestrate_confirm", return_value=False),
+            mock.patch.object(agentry, "run_tool_command") as run,
+        ):
             unresolved, rows = agentry.act_on_plugins_uninstall(
-                args, manifest, plugins, interactive=False,
-                action_width=15, state=snapshot
+                args, manifest, plugins, interactive=False, action_width=15, state=snapshot
             )
         run.assert_not_called()
         self.assertEqual(unresolved, 1)
@@ -1783,12 +1818,13 @@ class PluginOrchestrationTests(unittest.TestCase):
             "mkt_ok": True,
             "list_ok": True,
         }
-        with mock.patch.object(agentry, "BRAND", "Downstream"), \
-                mock.patch.object(agentry, "orchestrate_confirm", return_value=False), \
-                mock.patch.object(agentry, "run_tool_command"):
+        with (
+            mock.patch.object(agentry, "BRAND", "Downstream"),
+            mock.patch.object(agentry, "orchestrate_confirm", return_value=False),
+            mock.patch.object(agentry, "run_tool_command"),
+        ):
             _, rows = agentry.act_on_plugins_uninstall(
-                args, manifest, plugins, interactive=False,
-                action_width=15, state=snapshot
+                args, manifest, plugins, interactive=False, action_width=15, state=snapshot
             )
         text = "\n".join(agentry._strip_color(r) for r in rows)
         self.assertIn("Downstream plugin(s) still installed", text)
@@ -1811,8 +1847,7 @@ class PluginOrchestrationTests(unittest.TestCase):
 
         with mock.patch.object(agentry, "run_tool_command", side_effect=fake_run):
             unresolved, rows = agentry.act_on_plugins_uninstall(
-                args, manifest, plugins, interactive=False,
-                action_width=15, state=snapshot
+                args, manifest, plugins, interactive=False, action_width=15, state=snapshot
             )
         self.assertEqual(unresolved, 1)
         text = "\n".join(agentry._strip_color(r) for r in rows)
@@ -1833,14 +1868,11 @@ class PluginOrchestrationTests(unittest.TestCase):
 
         with mock.patch.object(agentry, "run_tool_command", return_value=(True, "", "")):
             unresolved, rows = agentry.act_on_plugins_uninstall(
-                args, manifest, [manifest["plugins"][0]], interactive=False,
-                action_width=15, state=snapshot
+                args, manifest, [manifest["plugins"][0]], interactive=False, action_width=15, state=snapshot
             )
         self.assertEqual(unresolved, 1)
         text = "\n".join(agentry._strip_color(r) for r in rows)
         self.assertIn("could not verify remaining plugins", text)
-
-
 
     def test_act_on_plugins_install_passes_capture_true(self):
         """Marketplace add and plugin install must both capture tool output."""
@@ -1860,17 +1892,14 @@ class PluginOrchestrationTests(unittest.TestCase):
         }
         with mock.patch.object(agentry, "run_tool_command", return_value=(True, "", "")) as run:
             agentry.act_on_plugins_install(
-                args, manifest, manifest["plugins"],
-                interactive=False, action_width=15, state=snapshot
+                args, manifest, manifest["plugins"], interactive=False, action_width=15, state=snapshot
             )
         calls = run.call_args_list
         self.assertEqual(len(calls), 2)
         # First call: marketplace add — must have capture=True
-        self.assertTrue(calls[0].kwargs.get("capture"),
-                        f"capture=True missing for {' '.join(calls[0].args[1])}")
+        self.assertTrue(calls[0].kwargs.get("capture"), f"capture=True missing for {' '.join(calls[0].args[1])}")
         # Second call: plugin install — must also have capture=True
-        self.assertTrue(calls[1].kwargs.get("capture"),
-                        f"capture=True missing for {' '.join(calls[1].args[1])}")
+        self.assertTrue(calls[1].kwargs.get("capture"), f"capture=True missing for {' '.join(calls[1].args[1])}")
 
     def test_act_on_plugins_uninstall_passes_capture_true(self):
         """Plugin uninstall and marketplace remove must both capture tool output."""
@@ -1885,17 +1914,14 @@ class PluginOrchestrationTests(unittest.TestCase):
         }
         with mock.patch.object(agentry, "run_tool_command", return_value=(True, "", "")) as run:
             agentry.act_on_plugins_uninstall(
-                args, manifest, [manifest["plugins"][0]],
-                interactive=False, action_width=15, state=snapshot
+                args, manifest, [manifest["plugins"][0]], interactive=False, action_width=15, state=snapshot
             )
         calls = run.call_args_list
         self.assertEqual(len(calls), 2)
         # First call: plugin uninstall — must have capture=True
-        self.assertTrue(calls[0].kwargs.get("capture"),
-                        f"capture=True missing for {' '.join(calls[0].args[1])}")
+        self.assertTrue(calls[0].kwargs.get("capture"), f"capture=True missing for {' '.join(calls[0].args[1])}")
         # Second call: marketplace remove — must have capture=True
-        self.assertTrue(calls[1].kwargs.get("capture"),
-                        f"capture=True missing for {' '.join(calls[1].args[1])}")
+        self.assertTrue(calls[1].kwargs.get("capture"), f"capture=True missing for {' '.join(calls[1].args[1])}")
 
     def test_act_on_plugins_install_suppresses_tool_stdout(self):
         """Tool CLI stdout must not bleed into Agentry's printed output."""
@@ -1917,7 +1943,7 @@ class PluginOrchestrationTests(unittest.TestCase):
             return True, "tool stdout line", "tool stderr line"
 
         buf = io.StringIO()
-        with mock.patch.object(agentry, "run_tool_command", side_effect=fake_run),                 redirect_stdout(buf):
+        with mock.patch.object(agentry, "run_tool_command", side_effect=fake_run), redirect_stdout(buf):
             unresolved, rows = agentry.act_on_plugins_install(
                 args, manifest, plugins, interactive=False, action_width=15, state=snapshot
             )
@@ -1928,6 +1954,7 @@ class PluginOrchestrationTests(unittest.TestCase):
         for row in rows:
             print(agentry._strip_color(row), file=buf)
         self.assertIn("installed", buf.getvalue())
+
 
 # ---------------------------------------------------------------------------
 # Generation: generate_claude / generate_trae / generate_skill_references
@@ -2081,8 +2108,12 @@ class InstallUninstallTests(unittest.TestCase):
 
     def test_cmd_install_checkout_copies_rules(self):
         args = _make_namespace(
-            tool="trae", plugin="a", component=["rules"],
-            project_dir=self.project, yes=True, dry_run=False,
+            tool="trae",
+            plugin="a",
+            component=["rules"],
+            project_dir=self.project,
+            yes=True,
+            dry_run=False,
         )
         agentry.cmd_install(args)
         # The "rules" target for trae is `.trae/rules` relative to the project.
@@ -2098,8 +2129,11 @@ class InstallUninstallTests(unittest.TestCase):
 
     def test_cmd_install_project_checkout_defaults_to_all_components(self):
         args = _make_namespace(
-            tool="trae", plugin="a",
-            project_dir=self.project, yes=True, dry_run=False,
+            tool="trae",
+            plugin="a",
+            project_dir=self.project,
+            yes=True,
+            dry_run=False,
         )
         agentry.cmd_install(args)
         expected = [
@@ -2114,8 +2148,12 @@ class InstallUninstallTests(unittest.TestCase):
 
     def test_cmd_install_checkout_copies_commands(self):
         args = _make_namespace(
-            tool="trae", plugin="a", component=["commands"],
-            project_dir=self.project, yes=True, dry_run=False,
+            tool="trae",
+            plugin="a",
+            component=["commands"],
+            project_dir=self.project,
+            yes=True,
+            dry_run=False,
         )
         agentry.cmd_install(args)
         command = self.project / ".trae" / "commands" / "command-one.md"
@@ -2124,8 +2162,12 @@ class InstallUninstallTests(unittest.TestCase):
 
     def test_cmd_install_checkout_skips_identical_rerun(self):
         args = _make_namespace(
-            tool="trae", plugin="a", component=["rules"],
-            project_dir=self.project, yes=True, dry_run=False,
+            tool="trae",
+            plugin="a",
+            component=["rules"],
+            project_dir=self.project,
+            yes=True,
+            dry_run=False,
         )
         # Run twice; second run is a no-op for writing.
         mtime_before = None
@@ -2137,8 +2179,13 @@ class InstallUninstallTests(unittest.TestCase):
 
     def test_cmd_install_symlink_mode(self):
         args = _make_namespace(
-            tool="trae", plugin="a", component=["rules"],
-            project_dir=self.project, yes=True, symlink=True, dry_run=False,
+            tool="trae",
+            plugin="a",
+            component=["rules"],
+            project_dir=self.project,
+            yes=True,
+            symlink=True,
+            dry_run=False,
         )
         agentry.cmd_install(args)
         link = self.project / ".trae" / "rules" / "code-quality" / "a.md"
@@ -2149,8 +2196,13 @@ class InstallUninstallTests(unittest.TestCase):
 
     def test_cmd_install_handles_existing_symlinked_rule(self):
         args = _make_namespace(
-            tool="trae", plugin="a", component=["rules"],
-            project_dir=self.project, yes=True, symlink=True, dry_run=False,
+            tool="trae",
+            plugin="a",
+            component=["rules"],
+            project_dir=self.project,
+            yes=True,
+            symlink=True,
+            dry_run=False,
         )
         agentry.cmd_install(args)
         args.dry_run = True
@@ -2160,8 +2212,12 @@ class InstallUninstallTests(unittest.TestCase):
 
     def test_cmd_install_dry_run_writes_nothing(self):
         args = _make_namespace(
-            tool="trae", plugin="a", component=["rules"],
-            project_dir=self.project, yes=True, dry_run=True,
+            tool="trae",
+            plugin="a",
+            component=["rules"],
+            project_dir=self.project,
+            yes=True,
+            dry_run=True,
         )
         agentry.cmd_install(args)
         self.assertFalse((self.project / ".trae").exists())
@@ -2179,8 +2235,12 @@ class InstallUninstallTests(unittest.TestCase):
         }
         self.repo.manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
         args = _make_namespace(
-            tool="trae", plugin="a", component=["rules"],
-            project_dir=self.project, yes=True, dry_run=False,
+            tool="trae",
+            plugin="a",
+            component=["rules"],
+            project_dir=self.project,
+            yes=True,
+            dry_run=False,
         )
         with self.assertRaises(SystemExit):
             agentry.cmd_install(args)
@@ -2190,8 +2250,12 @@ class InstallUninstallTests(unittest.TestCase):
     def test_cmd_install_rejects_missing_source_file(self):
         (self.repo.rules_dir / "code-quality" / "a.md").unlink()
         args = _make_namespace(
-            tool="trae", plugin="a", component=["rules"],
-            project_dir=self.project, yes=True, dry_run=False,
+            tool="trae",
+            plugin="a",
+            component=["rules"],
+            project_dir=self.project,
+            yes=True,
+            dry_run=False,
         )
         with self.assertRaises(SystemExit):
             agentry.cmd_install(args)
@@ -2199,16 +2263,24 @@ class InstallUninstallTests(unittest.TestCase):
 
     def test_cmd_uninstall_removes_components(self):
         args_install = _make_namespace(
-            tool="trae", plugin="a", component=["rules"],
-            project_dir=self.project, yes=True, dry_run=False,
+            tool="trae",
+            plugin="a",
+            component=["rules"],
+            project_dir=self.project,
+            yes=True,
+            dry_run=False,
         )
         agentry.cmd_install(args_install)
         target = self.project / ".trae" / "rules" / "code-quality" / "a.md"
         self.assertTrue(target.exists())
 
         args_uninstall = _make_namespace(
-            tool="trae", plugin="a", component=["rules"],
-            project_dir=self.project, yes=True, dry_run=False,
+            tool="trae",
+            plugin="a",
+            component=["rules"],
+            project_dir=self.project,
+            yes=True,
+            dry_run=False,
         )
         agentry.cmd_uninstall(args_uninstall)
         self.assertFalse(target.exists())
@@ -2216,8 +2288,12 @@ class InstallUninstallTests(unittest.TestCase):
     def test_cmd_uninstall_refuses_to_remove_drifted_files_without_force(self):
         # Install, then modify the destination so it's no longer linked/current.
         args = _make_namespace(
-            tool="trae", plugin="a", component=["rules"],
-            project_dir=self.project, yes=True, dry_run=False,
+            tool="trae",
+            plugin="a",
+            component=["rules"],
+            project_dir=self.project,
+            yes=True,
+            dry_run=False,
         )
         agentry.cmd_install(args)
         target = self.project / ".trae" / "rules" / "code-quality" / "a.md"
@@ -2227,8 +2303,13 @@ class InstallUninstallTests(unittest.TestCase):
         self.assertTrue(target.exists())
 
         args_force = _make_namespace(
-            tool="trae", plugin="a", component=["rules"],
-            project_dir=self.project, yes=True, force=True, dry_run=False,
+            tool="trae",
+            plugin="a",
+            component=["rules"],
+            project_dir=self.project,
+            yes=True,
+            force=True,
+            dry_run=False,
         )
         agentry.cmd_uninstall(args_force)
         self.assertFalse(target.exists())
@@ -2238,8 +2319,11 @@ class InstallUninstallTests(unittest.TestCase):
         # reports drift and exits with 1 (per agentry.py's spec: exit 1
         # on drift). Most importantly, no files are written.
         args = _make_namespace(
-            tool="trae", plugin="a", component=["rules"],
-            project_dir=self.project, status=True,
+            tool="trae",
+            plugin="a",
+            component=["rules"],
+            project_dir=self.project,
+            status=True,
         )
         rv = agentry.cmd_install(args)
         self.assertFalse((self.project / ".trae").exists())
@@ -2247,22 +2331,24 @@ class InstallUninstallTests(unittest.TestCase):
 
     def test_cmd_status_prints_marketplace_refresh_hint_after_summary(self):
         args = _make_namespace(
-            tool="trae", plugin="a", component=["rules"],
-            project_dir=self.project, status=True,
+            tool="trae",
+            plugin="a",
+            component=["rules"],
+            project_dir=self.project,
+            status=True,
         )
 
         def fake_run(binary, cmd_args, dry_run, capture=False):
             if "marketplace" in cmd_args:
                 return True, "✓ test-agentry\n", ""
             return True, "", ""
-        with mock.patch.object(agentry, "run_tool_command", side_effect=fake_run), \
-                mock.patch.object(agentry, "resolve_tool_binary", return_value="/bin/fake"):
+
+        with (
+            mock.patch.object(agentry, "run_tool_command", side_effect=fake_run),
+            mock.patch.object(agentry, "resolve_tool_binary", return_value="/bin/fake"),
+        ):
             agentry.cmd_install(args)
-        lines = [
-            agentry._strip_color(str(c.args[0]))
-            for c in self.print_mock.call_args_list
-            if c.args
-        ]
+        lines = [agentry._strip_color(str(c.args[0])) for c in self.print_mock.call_args_list if c.args]
         summary_index = next(i for i, line in enumerate(lines) if "Summary:" in line)
         hint_index = next(i for i, line in enumerate(lines) if "Hint: refresh with" in line)
         self.assertGreater(hint_index, summary_index)
@@ -2270,8 +2356,12 @@ class InstallUninstallTests(unittest.TestCase):
 
     def test_cmd_install_marketplace_aborts_when_binary_missing_and_not_dry_run(self):
         args = _make_namespace(
-            tool="trae", plugin="a", source="marketplace",
-            project_dir=self.project, yes=True, dry_run=False,
+            tool="trae",
+            plugin="a",
+            source="marketplace",
+            project_dir=self.project,
+            yes=True,
+            dry_run=False,
         )
         with mock.patch.object(agentry, "resolve_tool_binary", return_value=None):
             with self.assertRaises(SystemExit):
@@ -2281,8 +2371,12 @@ class InstallUninstallTests(unittest.TestCase):
         # On --dry-run the installer tolerates a missing binary so the user
         # can preview a workflow that isn't set up yet.
         args = _make_namespace(
-            tool="trae", plugin="a", source="marketplace",
-            project_dir=self.project, yes=True, dry_run=True,
+            tool="trae",
+            plugin="a",
+            source="marketplace",
+            project_dir=self.project,
+            yes=True,
+            dry_run=True,
         )
         with mock.patch.object(agentry, "resolve_tool_binary", return_value=None):
             rv = agentry.cmd_install(args)
@@ -2294,8 +2388,12 @@ class InstallUninstallTests(unittest.TestCase):
         # --force. The existing files must be left untouched (skipped), not
         # overwritten.
         args_first = _make_namespace(
-            tool="trae", plugin="a", component=["rules"],
-            project_dir=self.project, yes=True, dry_run=False,
+            tool="trae",
+            plugin="a",
+            component=["rules"],
+            project_dir=self.project,
+            yes=True,
+            dry_run=False,
         )
         agentry.cmd_install(args_first)
         target = self.project / ".trae" / "rules" / "code-quality" / "a.md"
@@ -2303,19 +2401,25 @@ class InstallUninstallTests(unittest.TestCase):
         mtime_before = target.stat().st_mtime_ns
 
         args_second = _make_namespace(
-            tool="trae", plugin="a", component=["rules"],
-            project_dir=self.project, yes=False, dry_run=False,
+            tool="trae",
+            plugin="a",
+            component=["rules"],
+            project_dir=self.project,
+            yes=False,
+            dry_run=False,
         )
         agentry.cmd_install(args_second)
         self.assertEqual(target.stat().st_mtime_ns, mtime_before)
 
-
-
     def test_cmd_install_marketplace_happy_path_captures_output(self):
         """End-to-end marketplace install must pass capture=True to every run_tool_command call."""
         args = _make_namespace(
-            tool="trae", plugin="a", source="marketplace",
-            project_dir=self.project, yes=True, dry_run=True,
+            tool="trae",
+            plugin="a",
+            source="marketplace",
+            project_dir=self.project,
+            yes=True,
+            dry_run=True,
         )
         call_log = []
 
@@ -2336,17 +2440,20 @@ class InstallUninstallTests(unittest.TestCase):
         # we wouldn't touch the real user home.
         fake_home = self.tmp / "fakehome"
         fake_home.mkdir()
-        with mock.patch.object(Path, "home", return_value=fake_home), \
-                mock.patch.object(agentry, "run_tool_command", side_effect=fake_run), \
-                mock.patch.object(agentry, "resolve_tool_binary", side_effect=fake_resolve), \
-                mock.patch.object(agentry, "query_marketplaces", side_effect=fake_query_markets), \
-                mock.patch.object(agentry, "query_installed_plugins", side_effect=fake_query_installed):
+        with (
+            mock.patch.object(Path, "home", return_value=fake_home),
+            mock.patch.object(agentry, "run_tool_command", side_effect=fake_run),
+            mock.patch.object(agentry, "resolve_tool_binary", side_effect=fake_resolve),
+            mock.patch.object(agentry, "query_marketplaces", side_effect=fake_query_markets),
+            mock.patch.object(agentry, "query_installed_plugins", side_effect=fake_query_installed),
+        ):
             rv = agentry.cmd_install(args)
 
         self.assertEqual(rv, 0)
         # Verify every run_tool_command call used capture=True
         for cmd_args, capture in call_log:
             self.assertTrue(capture, f"capture=True missing for {' '.join(cmd_args)}")
+
 
 # ---------------------------------------------------------------------------
 # main() / argparse wiring: exercise the top-level entry point
@@ -2419,30 +2526,56 @@ class MainTests(unittest.TestCase):
         self.assertIn("Repository validation passed.", out)
 
     def test_main_install_and_uninstall_checkout_default_flow(self):
-        self.assertEqual(self._main(
-            "install",
-            "--tool", "trae", "--plugin", "a",
-            "--component", "rules", "--yes", "--defaults",
-            "--project-dir", str(self.project),
-            "--color", "never",
-        ), 0)
+        self.assertEqual(
+            self._main(
+                "install",
+                "--tool",
+                "trae",
+                "--plugin",
+                "a",
+                "--component",
+                "rules",
+                "--yes",
+                "--defaults",
+                "--project-dir",
+                str(self.project),
+                "--color",
+                "never",
+            ),
+            0,
+        )
         self.assertTrue((self.project / ".trae" / "rules" / "code-quality" / "a.md").exists())
 
-        self.assertEqual(self._main(
-            "uninstall",
-            "--tool", "trae", "--plugin", "a",
-            "--component", "rules", "--yes", "--defaults",
-            "--project-dir", str(self.project),
-            "--color", "never",
-        ), 0)
+        self.assertEqual(
+            self._main(
+                "uninstall",
+                "--tool",
+                "trae",
+                "--plugin",
+                "a",
+                "--component",
+                "rules",
+                "--yes",
+                "--defaults",
+                "--project-dir",
+                str(self.project),
+                "--color",
+                "never",
+            ),
+            0,
+        )
         self.assertFalse((self.project / ".trae" / "rules" / "code-quality" / "a.md").exists())
 
     def test_main_status_does_not_write(self):
         self._main(
             "status",
-            "--tool", "trae", "--defaults",
-            "--project-dir", str(self.project),
-            "--color", "never",
+            "--tool",
+            "trae",
+            "--defaults",
+            "--project-dir",
+            str(self.project),
+            "--color",
+            "never",
         )
         self.assertFalse((self.project / ".trae").exists())
 
@@ -2515,9 +2648,19 @@ class DownstreamSeamTests(unittest.TestCase):
 
     def test_install_writes_under_injected_root(self):
         rv = self._run(
-            "install", "--tool", "trae", "--plugin", "a",
-            "--component", "rules", "--yes", "--defaults",
-            "--project-dir", str(self.project), "--color", "never",
+            "install",
+            "--tool",
+            "trae",
+            "--plugin",
+            "a",
+            "--component",
+            "rules",
+            "--yes",
+            "--defaults",
+            "--project-dir",
+            str(self.project),
+            "--color",
+            "never",
         )
         self.assertEqual(rv, 0)
         self.assertTrue((self.project / ".trae" / "rules" / "code-quality" / "a.md").exists())
@@ -2549,8 +2692,7 @@ class DownstreamSeamTests(unittest.TestCase):
         # repo_root given, manifest_name defaulted: must read <root>/agentry.json
         # (the `repo_root is not None` arm of the seam, exercised in isolation).
         default_manifest = self.tmp / "agentry.json"
-        default_manifest.write_text(
-            (self.tmp / self.manifest_name).read_text(encoding="utf-8"), encoding="utf-8")
+        default_manifest.write_text((self.tmp / self.manifest_name).read_text(encoding="utf-8"), encoding="utf-8")
         sys.argv = ["agentry.py", "inventory", "--color", "never"]
         with redirect_stdout(io.StringIO()):
             rv = agentry.main(repo_root=self.tmp)
@@ -2571,8 +2713,7 @@ class DownstreamSeamTests(unittest.TestCase):
         # The downstream program name must propagate into the usage/prog line.
         buf = io.StringIO()
         with redirect_stdout(buf), self.assertRaises(SystemExit):
-            agentry.main(["--help"], repo_root=self.tmp,
-                         manifest_name=self.manifest_name, prog="downstream")
+            agentry.main(["--help"], repo_root=self.tmp, manifest_name=self.manifest_name, prog="downstream")
         out = buf.getvalue()
         self.assertIn("usage: downstream", out)
         self.assertNotIn("agentry.py", out)
@@ -2592,8 +2733,13 @@ class DownstreamSeamTests(unittest.TestCase):
         # the install/status/uninstall run-header title.
         buf = io.StringIO()
         with redirect_stdout(buf), self.assertRaises(SystemExit):
-            agentry.main(["--help"], repo_root=self.tmp,
-                         manifest_name=self.manifest_name, prog="downstream.py", brand="Downstream")
+            agentry.main(
+                ["--help"],
+                repo_root=self.tmp,
+                manifest_name=self.manifest_name,
+                prog="downstream.py",
+                brand="Downstream",
+            )
         help_out = buf.getvalue()
         self.assertIn("Downstream maintenance CLI.", help_out)
         self.assertNotIn("Agentry maintenance CLI.", help_out)
@@ -2601,10 +2747,12 @@ class DownstreamSeamTests(unittest.TestCase):
         buf = io.StringIO()
         with redirect_stdout(buf):
             rv = agentry.main(
-                ["status", "--tool", "trae", "--defaults",
-                 "--project-dir", str(self.project), "--color", "never"],
-                repo_root=self.tmp, manifest_name=self.manifest_name,
-                prog="downstream.py", brand="Downstream")
+                ["status", "--tool", "trae", "--defaults", "--project-dir", str(self.project), "--color", "never"],
+                repo_root=self.tmp,
+                manifest_name=self.manifest_name,
+                prog="downstream.py",
+                brand="Downstream",
+            )
         header = buf.getvalue()
         self.assertEqual(rv, 1)  # fresh project: everything missing -> drift
         self.assertIn("Downstream — trae,", header)
@@ -2622,8 +2770,9 @@ class DownstreamSeamTests(unittest.TestCase):
         # The generate subcommand help must name the active manifest filename.
         buf = io.StringIO()
         with redirect_stdout(buf), self.assertRaises(SystemExit):
-            agentry.main(["generate", "--help"], repo_root=self.tmp,
-                         manifest_name=self.manifest_name, prog="downstream.py")
+            agentry.main(
+                ["generate", "--help"], repo_root=self.tmp, manifest_name=self.manifest_name, prog="downstream.py"
+            )
         out = buf.getvalue()
         self.assertIn("Regenerate per-tool packaging from downstream.json.", out)
         self.assertNotIn("agentry.json", out)
@@ -2670,18 +2819,16 @@ class DownstreamSeamTests(unittest.TestCase):
             "trae": (self.tmp / ".trae-plugin" / "marketplace.json").read_text(encoding="utf-8"),
             "claude": (self.tmp / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"),
             "plugin": (self.tmp / "plugins" / "a" / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"),
-            "skillref": (
-                self.tmp / "plugins" / "a" / "skills" / "skill-one" / "references" / "a.md"
-            ).read_text(encoding="utf-8"),
+            "skillref": (self.tmp / "plugins" / "a" / "skills" / "skill-one" / "references" / "a.md").read_text(
+                encoding="utf-8"
+            ),
         }
 
     def _generate(self, *argv, prog="downstream.py"):
         """Run generate against the fixture as a downstream catalog named ``prog``."""
         buf = io.StringIO()
         with redirect_stdout(buf):
-            rv = agentry.main(
-                list(argv), repo_root=self.tmp,
-                manifest_name=self.manifest_name, prog=prog)
+            rv = agentry.main(list(argv), repo_root=self.tmp, manifest_name=self.manifest_name, prog=prog)
         return rv, buf.getvalue()
 
     def test_generated_text_names_downstream_manifest_and_cli(self):

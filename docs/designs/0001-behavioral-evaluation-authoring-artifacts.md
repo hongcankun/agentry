@@ -3,7 +3,7 @@
 - **ID:** 0001
 - **Form:** RFC
 - **Status:** Accepted
-- **Answers:** https://github.com/hongcankun/agentry/issues/85
+- **Answers:** <https://github.com/hongcankun/agentry/issues/85>
 - **Author(s):** hongcankun
 
 ## Summary
@@ -192,12 +192,12 @@ The v1 flow is explicit, whether the run manifest is produced by the project run
 
 `prepare` and `collect` are the primitive project-runner subcommands in v1. For convenience, `evaluate run` may orchestrate the full workflow by performing `prepare`, invoking the configured runtime executor for `/evaluate-authoring`, then running `collect`. This does not make `agentry.py` the evaluator: `run` still relies on the structured JSONL boundary. If no non-interactive runtime executor is available, `prepare` can stop after writing the manifest and tell the user how to invoke `/evaluate-authoring` manually in an agent runtime, then `collect` can run after result files exist. Humans may invoke or supervise the command and review results, but human-produced outputs are not treated as agent-behavior evidence.
 
-| Phase | Input | Output / handoff |
-| --- | --- | --- |
-| `prepare` | artifact path, plugin-local scenarios, fixtures, before/after refs, targets | run manifest and execution packets under `--run-dir` |
-| `execute` | run manifest and execution packets | structured JSONL result files under `<run-dir>/results/`, plus optional human-readable summary |
-| `collect` | structured result files | Markdown/JSON scorecard at `--report`, plus exit status |
-| `run` | same inputs as `prepare`, plus configured runtime executor | orchestrates `prepare` -> `execute` -> `collect` |
+| Phase     | Input                                                                       | Output / handoff                                                                               |
+| --------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `prepare` | artifact path, plugin-local scenarios, fixtures, before/after refs, targets | run manifest and execution packets under `--run-dir`                                           |
+| `execute` | run manifest and execution packets                                          | structured JSONL result files under `<run-dir>/results/`, plus optional human-readable summary |
+| `collect` | structured result files                                                     | Markdown/JSON scorecard at `--report`, plus exit status                                        |
+| `run`     | same inputs as `prepare`, plus configured runtime executor                  | orchestrates `prepare` -> `execute` -> `collect`                                               |
 
 Scenario execution is isolated and parallelizable. Each execution packet is immutable, and each scenario/side/target writes produced output and structured results to a unique run path. Scenario runs must not mutate shared state or depend on execution order; aggregation happens only during `collect`. Implementations may run independent scenarios, sides, and targets in parallel. For rubric checks in comparison mode, keep the before/after pair for a single scenario and target with the same evaluator where practical, so evaluator variance does not become the measured delta.
 

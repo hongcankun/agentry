@@ -5,7 +5,7 @@ argument-hint: "<required-input> [optional-context]"
 
 # Command Name
 
-Use this command when the user wants to <describe the explicit workflow>.
+Use this command when the user wants to `<describe the explicit workflow>`.
 
 ## Inputs
 
@@ -24,6 +24,7 @@ If required input is missing or ambiguous, ask one concise clarifying question b
 ## Output
 
 Return:
+
 - the main result;
 - important assumptions or skipped validation;
 - next steps only when they directly follow from the result.

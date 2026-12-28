@@ -1,0 +1,13 @@
+{
+  "globs": ["**/*.md"],
+  "gitignore": "{.gitignore,.prettierignore}",
+  "config": {
+    "extends": "markdownlint/style/prettier",
+    // Per-tool sections reuse subsection titles.
+    "MD024": {
+      "siblings_only": true
+    },
+    // Agent prompts and reusable templates may start without an H1.
+    "MD041": false
+  }
+}

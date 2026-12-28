@@ -88,6 +88,7 @@ Avoid decorative or emotionally loaded emoji such as `🚨`, `💥`, `🔥`, `�
 ## Final Check
 
 Before returning or sending comments, confirm:
+
 - inline comments use the inline template, fixed emoji-label map, and normalized levels;
 - summary comments use the summary template, fixed emoji-label map, and do not repeat inline findings;
 - platform URLs, ids, and status bookkeeping stay in the agent report, not the comment body.

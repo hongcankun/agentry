@@ -14,7 +14,7 @@
 
 (One or two sentences: the core of the accepted change request — the problem and desired outcome — linked under **Answers** above. Recap, do not re-justify.)
 
-**Non-goals:** (what this design does *not* aim to do — aims left out of scope, to keep it from sprawling.)
+**Non-goals:** (what this design does _not_ aim to do — aims left out of scope, to keep it from sprawling.)
 
 ## Proposed Design
 

@@ -8,6 +8,7 @@ description: Review code changes for correctness, readability, security, perform
 Review a set of code changes and return clear, prioritized, actionable feedback. The goal is to catch defects and risks early while respecting the author's intent and the change's scope.
 
 Follow these principles:
+
 - Review the change, not the whole codebase; stay within the scope of the diff unless a problem outside it is directly caused by the change.
 - Prioritize findings by severity so the author knows what must be fixed versus what is optional.
 - Be specific: reference exact files and line numbers, explain the impact, and suggest a concrete fix.
@@ -18,6 +19,7 @@ Follow these principles:
 ## When to use
 
 Use this skill when the task is to:
+
 - review a pull request, merge request, diff, commit, or branch;
 - review a specific file or function the user points to;
 - give feedback on code the user just wrote or changed;
@@ -26,6 +28,7 @@ Use this skill when the task is to:
 ## Expected input
 
 Gather as much of the following as available:
+
 - what to review (PR/MR number or URL, commit range, branch, file paths, or pasted diff);
 - the base/target to diff against (e.g. `main`) when reviewing a branch or local work;
 - the change's intent (linked issue, PR description, or a one-line summary);
@@ -37,6 +40,7 @@ If the scope is ambiguous, default to reviewing the uncommitted or unmerged chan
 ## Review mode
 
 Pick the mode from the input:
+
 - **Local review** — uncommitted or unmerged work. Determine the changed set with `git diff --name-only` (or against the base branch); if nothing changed, stop and say so.
 - **PR/MR review** — a pull/merge request given by number, URL, or branch. Resolve it, read its metadata and intent, then review the changes at the PR head.
 
@@ -75,6 +79,7 @@ Map findings to a recommendation using the decision logic in `references/severit
 ## Output
 
 Default to a structured review with:
+
 - a **change summary** in your own words (not a copy of the author's description), covering the problem the change addresses, the solution/approach taken, and the notable concrete changes by area or file; keep it concise and omit empty parts for small diffs. Use it to surface any mismatch between the stated intent and what the diff actually does;
 - findings grouped by severity, each as `file:line` + problem + impact + suggested fix (show BAD → GOOD code when it clarifies the fix);
 - validation results when checks were run (what passed/failed);

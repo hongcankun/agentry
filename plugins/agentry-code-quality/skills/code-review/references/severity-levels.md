@@ -6,13 +6,13 @@ Classify every finding with a severity so the author can triage quickly. Keep bl
 
 Each level maps to an action verb so the author knows what is expected:
 
-| Level | Meaning | Action |
-|-------|---------|--------|
-| **Critical** | Security vulnerability or data-loss risk: auth bypass, injection, data corruption, crash on a common path, or a regression of existing behavior. | **BLOCK** — must fix before merge |
-| **High** | Bug or significant quality issue: edge-case bug, missing error handling that will cause failures, a real performance problem at expected scale, or missing tests for risky new logic. | **WARN** — should fix before merge |
-| **Medium** | Maintainability or design concern: fragile code, unclear contracts, or gaps that work now but will bite later. | **INFO** — consider fixing |
-| **Low** | Minor improvement: readability, naming, small refactors, or non-critical test gaps. | **NOTE** — optional |
-| **Nit** | Pure preference or cosmetic: formatting, wording, or style not enforced by tooling. Mark explicitly as optional (e.g. prefix "nit:"). | **NOTE** — optional |
+| Level        | Meaning                                                                                                                                                                               | Action                             |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| **Critical** | Security vulnerability or data-loss risk: auth bypass, injection, data corruption, crash on a common path, or a regression of existing behavior.                                      | **BLOCK** — must fix before merge  |
+| **High**     | Bug or significant quality issue: edge-case bug, missing error handling that will cause failures, a real performance problem at expected scale, or missing tests for risky new logic. | **WARN** — should fix before merge |
+| **Medium**   | Maintainability or design concern: fragile code, unclear contracts, or gaps that work now but will bite later.                                                                        | **INFO** — consider fixing         |
+| **Low**      | Minor improvement: readability, naming, small refactors, or non-critical test gaps.                                                                                                   | **NOTE** — optional                |
+| **Nit**      | Pure preference or cosmetic: formatting, wording, or style not enforced by tooling. Mark explicitly as optional (e.g. prefix "nit:").                                                 | **NOTE** — optional                |
 
 ## Classifying
 
@@ -32,10 +32,12 @@ Each level maps to an action verb so the author knows what is expected:
 ## Decision logic
 
 Map findings (and validation results, if run) to one recommendation:
+
 - **Approve** — zero Critical/High findings and validation passes. If only Low/Nit remain, approve; if Medium remain, approve with comments. Author may merge after addressing or acknowledging the comments.
 - **Request changes** — one or more High findings, or validation fails. These must be resolved before merge.
 - **Block** — one or more Critical findings (e.g. a security vulnerability or data loss). Never approve code with a security vulnerability.
 
 Special cases:
+
 - Draft/WIP changes → comment rather than approve or block.
 - Docs/config-only changes → lighter review; validation may be skipped.

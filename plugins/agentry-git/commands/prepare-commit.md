@@ -41,6 +41,7 @@ If the intended commit scope is ambiguous, the worktree contains unrelated chang
 ## Output
 
 Return:
+
 - the commit hash and subject when a commit was created;
 - the selected Conventional Commit reasoning in one sentence;
 - any files intentionally left unstaged;

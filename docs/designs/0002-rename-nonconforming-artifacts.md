@@ -3,7 +3,7 @@
 - **ID:** 0002
 - **Form:** RFC
 - **Status:** Accepted
-- **Answers:** https://github.com/hongcankun/agentry/issues/92
+- **Answers:** <https://github.com/hongcankun/agentry/issues/92>
 - **Author(s):** hongcankun
 
 ## Summary
@@ -38,16 +38,16 @@ Each renamed artifact is dogfooded through a `.trae/` symlink back to its canoni
 
 Rename the eight non-conforming artifacts. Skills adopt the `<domain>-authoring` activity-noun form — the same `-ing` activity noun as the already-conforming `test-engineering`, clustered under the `agentry-authoring` plugin theme, and pairing cleanly with the existing `authoring-review` skill and `authoring-reviewer` agent. The command adopts the imperative verb-object form.
 
-| Kind | Plugin | Current | Proposed |
-| --- | --- | --- | --- |
-| Skill | agentry-authoring | `skill-manager` | `skill-authoring` |
-| Skill | agentry-authoring | `subagent-manager` | `subagent-authoring` |
-| Skill | agentry-authoring | `command-manager` | `command-authoring` |
-| Skill | agentry-authoring | `rule-manager` | `rule-authoring` |
-| Skill | agentry-authoring | `prompt-template-manager` | `prompt-template-authoring` |
-| Skill | agentry-authoring | `plugin-manager` | `plugin-authoring` |
-| Skill | agentry-docs | `readme-manager` | `readme-authoring` |
-| Command | agentry-code-quality | `quality-gate` | `run-quality-gate` |
+| Kind    | Plugin               | Current                   | Proposed                    |
+| ------- | -------------------- | ------------------------- | --------------------------- |
+| Skill   | agentry-authoring    | `skill-manager`           | `skill-authoring`           |
+| Skill   | agentry-authoring    | `subagent-manager`        | `subagent-authoring`        |
+| Skill   | agentry-authoring    | `command-manager`         | `command-authoring`         |
+| Skill   | agentry-authoring    | `rule-manager`            | `rule-authoring`            |
+| Skill   | agentry-authoring    | `prompt-template-manager` | `prompt-template-authoring` |
+| Skill   | agentry-authoring    | `plugin-manager`          | `plugin-authoring`          |
+| Skill   | agentry-docs         | `readme-manager`          | `readme-authoring`          |
+| Command | agentry-code-quality | `quality-gate`            | `run-quality-gate`          |
 
 Each rename follows the coordinated sequence in `AGENTS.md#extension-changes`:
 

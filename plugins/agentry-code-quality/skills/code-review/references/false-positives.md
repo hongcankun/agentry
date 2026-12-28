@@ -37,7 +37,7 @@ Do not flag these unless context proves a real problem:
 - Hardcoded values inside tests, fixtures, or examples.
 - "Security theater" — defenses against threats that don't apply to this code's trust boundary.
 
-Litmus test for any borderline finding: *would a senior engineer on this team actually change this in review?* If not, drop it.
+Litmus test for any borderline finding: _would a senior engineer on this team actually change this in review?_ If not, drop it.
 
 ## Reviewing AI-generated changes
 

@@ -39,6 +39,7 @@ If the testing target, desired mode, or edit permission is unclear, ask one conc
 ## Output
 
 Return:
+
 - the testing scope and mode selected;
 - tests added, updated, reviewed, or planned;
 - validation commands run and their results;

@@ -10,7 +10,7 @@ Always detect the target tool from existing plugin/marketplace files before writ
 
 ### Plugin layout
 
-```
+```text
 my-plugin/
 ├── .claude-plugin/
 │   └── plugin.json      # the ONLY file inside .claude-plugin/
@@ -59,7 +59,7 @@ claude --plugin-dir ./my-plugin          # load a plugin without installing
 
 ### Plugin layout
 
-```
+```text
 my-plugin/
 ├── traecli.toml         # package config for MCP/hooks/models/tool permissions; optional
 ├── skills/<name>/SKILL.md
@@ -100,7 +100,7 @@ A plugin's `version` is the user-facing update signal: both Claude Code and Trae
 
 - **Version each plugin independently.** Bump only the plugins whose content changed so unrelated plugins do not show spurious updates. Avoid a single shared version across all plugins.
 - **A marketplace may carry its own catalog version** (informational); it does not drive per-plugin updates. Bump it for catalog-level changes such as adding or removing a plugin.
-- **Use SemVer for plugin content:** *patch* = wording/non-behavioral fixes; *minor* = add a component or backward-compatible capability; *major* = remove/rename a component or change behavior in a breaking way.
+- **Use SemVer for plugin content:** _patch_ = wording/non-behavioral fixes; _minor_ = add a component or backward-compatible capability; _major_ = remove/rename a component or change behavior in a breaking way.
 - When a project derives packaging from a single source (e.g. a manifest), set the version there and regenerate, rather than editing generated manifests by hand.
 
 ## Notes

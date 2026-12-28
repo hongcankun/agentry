@@ -49,7 +49,7 @@ General code style conventions that apply across projects. Defer to the project'
 
 ## Comments & docs
 
-- Write comments that explain *why*, not *what*; do not narrate code that already reads clearly.
+- Write comments that explain _why_, not _what_; do not narrate code that already reads clearly.
 - Do not add comments, docstrings, or type annotations to code you did not change.
 - Give modules and non-trivial public functions a concise docstring describing purpose and behavior.
 - Remove dead code rather than commenting it out.

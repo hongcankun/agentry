@@ -23,11 +23,13 @@ An Agent Skill is a folder centered on `SKILL.md`.
 ## Progressive disclosure model
 
 Skills are typically consumed in three layers:
+
 1. discovery through metadata in `SKILL.md` frontmatter;
 2. activation through the full `SKILL.md` instructions;
 3. execution through scripts and referenced files only when needed.
 
 This means:
+
 - keep metadata precise;
 - keep `SKILL.md` concise but actionable;
 - move details into `references/`;
@@ -38,10 +40,12 @@ This means:
 Use YAML frontmatter at the top of `SKILL.md`.
 
 Required:
+
 - `name`: Max 64 characters. Lowercase letters, numbers, and hyphens only. Must not start or end with a hyphen.
 - `description`: Max 1024 characters. Non-empty. Describes what the skill does and when to use it.
 
 Optional:
+
 - `license`: License name or reference to a bundled license file.
 - `compatibility`: Max 500 characters. Indicates environment requirements (intended product, system packages, network access, etc.).
 - `metadata`: Arbitrary key-value mapping for additional metadata.
@@ -67,12 +71,14 @@ A skill and a rule are both nouns, so grammar alone does not separate them: a sk
 ## Content placement guide
 
 Use `SKILL.md` for:
+
 - purpose;
 - trigger situations;
 - main workflow;
 - concise operational rules.
 
 Use `references/` for:
+
 - longer explanations;
 - detailed schemas;
 - examples;
@@ -80,12 +86,14 @@ Use `references/` for:
 - domain-specific documentation.
 
 Use `scripts/` for:
+
 - deterministic setup;
 - validation;
 - code generation helpers;
 - repeatable transformations.
 
 Use `assets/` for:
+
 - templates;
 - sample resources reused in final outputs;
 - static support files.

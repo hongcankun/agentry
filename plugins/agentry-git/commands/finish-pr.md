@@ -25,12 +25,12 @@ If the target branch, feature branch, or merge status is unclear, ask one concis
 4. Present the planned actions, such as switching to the base branch, fast-forwarding it, deleting the local feature branch, and pruning stale remote-tracking refs.
 5. If the feature branch is confirmed merged (locally or via hosting CLI) and the worktree is clean, proceed without an extra confirmation — branch deletion with `git branch -d` and ff-only pulls are reversible. Stop and ask only when merge status is unclear, the worktree has uncommitted work, or a destructive shortcut (e.g. `git branch -D`) would be used.
 6. Otherwise ask for explicit confirmation when the planned actions include destructive or ambiguous steps, such as switching to the base branch, pulling, pruning, or deleting anything.
-6. After confirmation:
+7. After confirmation:
    - switch to the base branch;
    - update it with a fast-forward only pull, such as `git pull --ff-only`;
    - delete the local feature branch with `git branch -d <feature-branch>`;
    - prune stale remote-tracking refs with `git fetch --prune`.
-7. Verify with `git status --short --branch` and `git branch --list <feature-branch>`.
+8. Verify with `git status --short --branch` and `git branch --list <feature-branch>`.
 
 ## Constraints
 
@@ -43,6 +43,7 @@ If the target branch, feature branch, or merge status is unclear, ask one concis
 ## Output
 
 Return:
+
 - the base branch updated;
 - the local branch deleted or intentionally kept;
 - whether pruning ran;

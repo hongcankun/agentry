@@ -24,7 +24,7 @@ If any answer is "no" or "unsure", downgrade or drop the finding. Critical/High 
 - Issues in test fixtures, examples, or local-only tooling with no production exposure.
 - Raw scanner output forwarded without confirming the path is reachable and exploitable.
 
-Litmus test: *could I write or describe the concrete exploit, and would a defender prioritize fixing it?* If not, drop or mark it Info.
+Litmus test: _could I write or describe the concrete exploit, and would a defender prioritize fixing it?_ If not, drop or mark it Info.
 
 ## Severity = likelihood × impact
 
@@ -34,13 +34,13 @@ Rate by how easily the bad path is reached **and** how much damage results — n
 
 **Impact** — what the attacker gains: RCE, full data compromise, auth bypass > limited data read/modify > low-value disclosure.
 
-| Severity | Meaning | Action |
-|----------|---------|--------|
-| **Critical** | Easily reached, high impact: unauthenticated RCE, auth bypass, mass data compromise, or trivially exploitable injection on an exposed path. | **Fix before release/merge.** |
-| **High** | Real exploit with modest preconditions: authenticated privilege escalation/IDOR, injection behind auth, secret exposure, broken crypto protecting real data. | **Fix promptly; block if exposed.** |
-| **Medium** | Exploitable only with significant preconditions, or limited impact: lower-value disclosure, DoS on a non-critical path, missing defense-in-depth that matters. | **Plan a fix.** |
-| **Low** | Minor weakness or hardening gap with narrow impact and high preconditions. | **Optional / track.** |
-| **Info** | Observation or defense-in-depth suggestion with no demonstrated exploit. | **Note only.** |
+| Severity     | Meaning                                                                                                                                                        | Action                              |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| **Critical** | Easily reached, high impact: unauthenticated RCE, auth bypass, mass data compromise, or trivially exploitable injection on an exposed path.                    | **Fix before release/merge.**       |
+| **High**     | Real exploit with modest preconditions: authenticated privilege escalation/IDOR, injection behind auth, secret exposure, broken crypto protecting real data.   | **Fix promptly; block if exposed.** |
+| **Medium**   | Exploitable only with significant preconditions, or limited impact: lower-value disclosure, DoS on a non-critical path, missing defense-in-depth that matters. | **Plan a fix.**                     |
+| **Low**      | Minor weakness or hardening gap with narrow impact and high preconditions.                                                                                     | **Optional / track.**               |
+| **Info**     | Observation or defense-in-depth suggestion with no demonstrated exploit.                                                                                       | **Note only.**                      |
 
 When unsure between two levels, state the assumption (exposure, preconditions) that would change the call. Keep exploitable boundary-crossing findings separate from Info hardening notes.
 
@@ -48,7 +48,7 @@ When unsure between two levels, state the assumption (exposure, preconditions) t
 
 Lead with severity and location, then make the risk and the fix concrete:
 
-```
+```text
 [Severity] <Vulnerability class> — <file:line / component>
 
 Exploit scenario: <untrusted source> → <path> → <sink> → <impact>.

@@ -54,6 +54,7 @@ If the version, target range, release-note source, or release-prep commit scope 
 ## Output
 
 Return:
+
 - the release version and recommended bump, if applicable;
 - the release-prep commit hash and subject when created;
 - release-note tooling detected and files changed or proposed;
