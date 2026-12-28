@@ -26,7 +26,7 @@ See [`Local Development`](./README.md#local-development) for prerequisites.
    just check
    ```
 
-For release-prep PRs, also update `CHANGELOG.md` with `git-cliff --tag vX.Y.Z --output CHANGELOG.md`.
+For release-prep PRs, run `just prepare-release X.Y.Z` to update the project version, regenerate packaging and `CHANGELOG.md`, and run the checks.
 
 ## Pull Requests
 
