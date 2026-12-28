@@ -39,6 +39,7 @@ If the review scope, base branch, or intended artifact type is unclear, ask one 
 ## Output
 
 Return:
+
 - a concise scope summary naming the authoring surfaces inspected;
 - findings grouped by severity, each with `file:line`, problem, impact, and suggested fix;
 - a short cross-artifact alignment summary;

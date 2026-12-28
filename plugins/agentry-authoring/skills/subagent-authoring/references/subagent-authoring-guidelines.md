@@ -12,11 +12,12 @@ Guidance for writing focused, reliable AI subagents.
 
 ## Naming the subagent
 
-Name the subagent with a **noun that names the role or doer**, not a verb phrase that names the action. A subagent is an actor the main agent delegates to, so `code-reviewer`, `test-runner`, or `security-auditor` read naturally; `code-review` or `run-tests` do not. Keep it kebab-case and unique. This is the opposite emphasis from the neighboring artifact types: a skill names a capability (`code-review`), a command names an imperative action (`review-code`), and a rule names a policy or topic — an agent names *who* does the work.
+Name the subagent with a **noun that names the role or doer**, not a verb phrase that names the action. A subagent is an actor the main agent delegates to, so `code-reviewer`, `test-runner`, or `security-auditor` read naturally; `code-review` or `run-tests` do not. Keep it kebab-case and unique. This is the opposite emphasis from the neighboring artifact types: a skill names a capability (`code-review`), a command names an imperative action (`review-code`), and a rule names a policy or topic — an agent names _who_ does the work.
 
 ## Writing the description
 
 The `description` drives automatic delegation, so optimize it for matching:
+
 - Lead with the role and what it does, then state **when to use it**.
 - Include concrete trigger phrases the user or main agent would hit (e.g. "after writing or modifying code", "when a build fails", "when designing a new feature").
 - Add **"Use PROACTIVELY"** or **"MUST BE USED"** when the subagent should be invoked automatically without the user asking.
@@ -25,6 +26,7 @@ The `description` drives automatic delegation, so optimize it for matching:
 ## Writing the system prompt (body)
 
 Structure the body as a focused operating manual:
+
 - **Role**: one or two sentences naming the agent's identity and expertise.
 - **Responsibilities**: the concrete tasks it owns.
 - **Approach / workflow**: the step-by-step process it should follow.

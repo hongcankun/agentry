@@ -1,6 +1,6 @@
 # agentry-collaboration
 
-Author and triage collaboration artifacts across the change lifecycle: change requests that frame the *Why* (feature requests, bug reports, refactor proposals) and design proposals that answer the *How* (RFCs and design docs), for work carried out by humans or AI agents.
+Author and triage collaboration artifacts across the change lifecycle: change requests that frame the _Why_ (feature requests, bug reports, refactor proposals) and design proposals that answer the _How_ (RFCs and design docs), for work carried out by humans or AI agents.
 
 ## When To Install
 
@@ -14,19 +14,19 @@ Author and triage collaboration artifacts across the change lifecycle: change re
 - Use `/draft-change-request` when turning a need, bug, or refactor into a well-framed request artifact.
 - Use `/triage-change-request` when deciding whether an incoming request is worth doing and well-formed, and at what priority.
 - Use `change-request` directly when the agent should author or triage a request end to end, grounding it in the request taxonomy, triage framework, and templates.
-- Use `/draft-design-proposal` once a request is accepted, to turn it into a design proposal (inline note, lightweight doc, or full RFC) that answers *how* to build it.
+- Use `/draft-design-proposal` once a request is accepted, to turn it into a design proposal (inline note, lightweight doc, or full RFC) that answers _how_ to build it.
 - Use `/triage-design-proposal` when deciding whether an incoming design is sound and the right weight, yielding accept / revise / reject / needs-info.
 - Use `design-proposal` directly when the agent should author or triage a design end to end, pairing naturally after `change-request` once a request is accepted.
 - Pair with [`agentry-code-quality`](../agentry-code-quality) when an accepted design has been built and the resulting PR needs correctness, security, and test-quality review.
 
 ## Components
 
-| Type | Components |
-| --- | --- |
-| Skills | [`change-request`](./skills/change-request/SKILL.md), [`design-proposal`](./skills/design-proposal/SKILL.md) |
-| Subagents | None |
-| Commands | [`draft-change-request`](./commands/draft-change-request.md), [`triage-change-request`](./commands/triage-change-request.md), [`draft-design-proposal`](./commands/draft-design-proposal.md), [`triage-design-proposal`](./commands/triage-design-proposal.md) |
-| Rules | None |
+| Type      | Components                                                                                                                                                                                                                                                     |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Skills    | [`change-request`](./skills/change-request/SKILL.md), [`design-proposal`](./skills/design-proposal/SKILL.md)                                                                                                                                                   |
+| Subagents | None                                                                                                                                                                                                                                                           |
+| Commands  | [`draft-change-request`](./commands/draft-change-request.md), [`triage-change-request`](./commands/triage-change-request.md), [`draft-design-proposal`](./commands/draft-design-proposal.md), [`triage-design-proposal`](./commands/triage-design-proposal.md) |
+| Rules     | None                                                                                                                                                                                                                                                           |
 
 ## Install
 

@@ -10,6 +10,7 @@ Create or update repository README files with accurate, task-oriented documentat
 ## When to use
 
 Use this skill when the task is to:
+
 - create a new README.md file for a project;
 - update an existing README.md with new information;
 - refresh, simplify, or correct repository documentation.
@@ -17,6 +18,7 @@ Use this skill when the task is to:
 ## Expected input
 
 Provide as much of the following as available:
+
 - the project name and purpose;
 - key features of the project;
 - installation instructions;
@@ -31,18 +33,21 @@ If details are missing, infer them from the repository structure and existing fi
 `assets/README-template.md` is the canonical section set. Include only the sections that serve the project and audience; omit the rest.
 
 Non-obvious selection guidance:
+
 - **Features**: list capabilities the repository actually supports, never planned or aspirational ones.
 - Keep **Requirements** (prerequisites needed before install) distinct from **Configuration** (settings the user provides after install, such as environment variables or config files).
 
 ## Workflow
 
 ### 1. Analyze the repository
+
 - Explore the repository structure to understand the project.
 - Look for existing files (package.json, requirements.txt, LICENSE, etc.) that can provide information.
 - Check if a README.md already exists.
 - Identify whether there are nested package READMEs, generated docs, or docs that should not be edited.
 
 ### 2. Gather information
+
 - Identify the project name and purpose.
 - Determine installation requirements from dependency files.
 - Look for usage examples in the codebase or existing documentation.
@@ -50,6 +55,7 @@ Non-obvious selection guidance:
 - Read CLI help, tests, examples, or configuration files when they are the best source for behavior.
 
 ### 3. Create or update the README
+
 - If a README exists, read it first to preserve existing information.
 - Use the template in `assets/README-template.md` only as a starting point for a missing or severely incomplete README.
 - Fill in the sections with the gathered information.
@@ -57,6 +63,7 @@ Non-obvious selection guidance:
 - Prefer updating stale sections over rewriting a working README into a generic template.
 
 ### 4. Review and validate
+
 - Check that useful sections are included and unsupported sections are omitted.
 - Ensure the information is accurate and up-to-date.
 - Verify links, paths, and examples when practical.

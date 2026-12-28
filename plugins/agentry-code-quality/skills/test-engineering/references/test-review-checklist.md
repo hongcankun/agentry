@@ -38,6 +38,7 @@ Use this checklist when reviewing tests or deciding whether new tests are ready.
 ## Review findings
 
 Treat these as higher-severity findings:
+
 - a test can pass while the target behavior is broken;
 - a test is flaky or order-dependent;
 - a test is not safe to run in parallel and can collide through shared files, fixed ports, database records, global state, or environment variables;
@@ -46,6 +47,7 @@ Treat these as higher-severity findings:
 - a test changes shared state without cleanup.
 
 Treat these as lower-severity findings:
+
 - unclear names or noisy setup;
 - redundant cases that slow the suite;
 - overly broad snapshots;

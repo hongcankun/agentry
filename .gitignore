@@ -6,6 +6,12 @@ __pycache__/
 # Coverage
 .coverage
 .pytest_cache/
+reports/
+
+# Development dependencies
+.venv/
+node_modules/
+.npm-cache/
 
 # OS metadata
 .DS_Store

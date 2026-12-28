@@ -17,12 +17,12 @@ Authoring skills and review support for building AI agent extensions: create and
 
 ## Components
 
-| Type | Components |
-| --- | --- |
-| Skills | [`skill-authoring`](./skills/skill-authoring/SKILL.md), [`subagent-authoring`](./skills/subagent-authoring/SKILL.md), [`command-authoring`](./skills/command-authoring/SKILL.md), [`rule-authoring`](./skills/rule-authoring/SKILL.md), [`prompt-template-authoring`](./skills/prompt-template-authoring/SKILL.md), [`plugin-authoring`](./skills/plugin-authoring/SKILL.md), [`authoring-review`](./skills/authoring-review/SKILL.md) |
-| Subagents | [`authoring-reviewer`](./agents/authoring-reviewer.md) |
-| Commands | [`review-authoring`](./commands/review-authoring.md) |
-| Rules | [`authoring/authoring-review`](../../rules/authoring/authoring-review.md) |
+| Type      | Components                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Skills    | [`skill-authoring`](./skills/skill-authoring/SKILL.md), [`subagent-authoring`](./skills/subagent-authoring/SKILL.md), [`command-authoring`](./skills/command-authoring/SKILL.md), [`rule-authoring`](./skills/rule-authoring/SKILL.md), [`prompt-template-authoring`](./skills/prompt-template-authoring/SKILL.md), [`plugin-authoring`](./skills/plugin-authoring/SKILL.md), [`authoring-review`](./skills/authoring-review/SKILL.md) |
+| Subagents | [`authoring-reviewer`](./agents/authoring-reviewer.md)                                                                                                                                                                                                                                                                                                                                                                                 |
+| Commands  | [`review-authoring`](./commands/review-authoring.md)                                                                                                                                                                                                                                                                                                                                                                                   |
+| Rules     | [`authoring/authoring-review`](../../rules/authoring/authoring-review.md)                                                                                                                                                                                                                                                                                                                                                              |
 
 ## Install
 

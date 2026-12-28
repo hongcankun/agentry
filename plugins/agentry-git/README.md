@@ -18,12 +18,12 @@ Git workflow and Conventional Commits skills for branching, merging, rebasing, p
 
 ## Components
 
-| Type | Components |
-| --- | --- |
-| Skills | [`git-workflow`](./skills/git-workflow/SKILL.md), [`conventional-commits`](./skills/conventional-commits/SKILL.md) |
-| Subagents | None |
-| Commands | [`prepare-commit`](./commands/prepare-commit.md), [`prepare-pr`](./commands/prepare-pr.md), [`finish-pr`](./commands/finish-pr.md), [`prepare-release`](./commands/prepare-release.md), [`publish-release`](./commands/publish-release.md) |
-| Rules | [`vcs/conventional-commits`](../../rules/vcs/conventional-commits.md), [`vcs/git-workflow`](../../rules/vcs/git-workflow.md) |
+| Type      | Components                                                                                                                                                                                                                                 |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Skills    | [`git-workflow`](./skills/git-workflow/SKILL.md), [`conventional-commits`](./skills/conventional-commits/SKILL.md)                                                                                                                         |
+| Subagents | None                                                                                                                                                                                                                                       |
+| Commands  | [`prepare-commit`](./commands/prepare-commit.md), [`prepare-pr`](./commands/prepare-pr.md), [`finish-pr`](./commands/finish-pr.md), [`prepare-release`](./commands/prepare-release.md), [`publish-release`](./commands/publish-release.md) |
+| Rules     | [`vcs/conventional-commits`](../../rules/vcs/conventional-commits.md), [`vcs/git-workflow`](../../rules/vcs/git-workflow.md)                                                                                                               |
 
 ## Install
 

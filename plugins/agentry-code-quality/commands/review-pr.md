@@ -49,6 +49,7 @@ If the review target, repository, or review scope is ambiguous, ask one concise 
 ## Output
 
 Return:
+
 - the review target, platform/tooling, base revision, and head revision when available;
 - the review method and scope used;
 - the publication language and findings source;

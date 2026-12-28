@@ -16,12 +16,12 @@ Security audit skill, command, and specialist subagent for threat-driven code re
 
 ## Components
 
-| Type | Components |
-| --- | --- |
-| Skills | [`security-audit`](./skills/security-audit/SKILL.md) |
-| Subagents | [`security-auditor`](./agents/security-auditor.md) |
-| Commands | [`audit-security`](./commands/audit-security.md) |
-| Rules | [`security/security-audit`](../../rules/security/security-audit.md) |
+| Type      | Components                                                          |
+| --------- | ------------------------------------------------------------------- |
+| Skills    | [`security-audit`](./skills/security-audit/SKILL.md)                |
+| Subagents | [`security-auditor`](./agents/security-auditor.md)                  |
+| Commands  | [`audit-security`](./commands/audit-security.md)                    |
+| Rules     | [`security/security-audit`](../../rules/security/security-audit.md) |
 
 ## Install
 

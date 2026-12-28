@@ -5,9 +5,10 @@ description: Author or triage a change request — a well-framed ask to alter a 
 
 # Change Request
 
-A *change request* is a well-framed ask to alter a project: a feature request, bug report, or refactor proposal. This skill helps on both sides of that ask — **authoring** a clear request and **triaging** an incoming one — using one shared rubric. The same request is executed by whoever picks it up, a human contributor or an AI agent; who executes it does not change the request. This skill covers the request itself (a Why-focused input), not the downstream implementation or execution handoff.
+A _change request_ is a well-framed ask to alter a project: a feature request, bug report, or refactor proposal. This skill helps on both sides of that ask — **authoring** a clear request and **triaging** an incoming one — using one shared rubric. The same request is executed by whoever picks it up, a human contributor or an AI agent; who executes it does not change the request. This skill covers the request itself (a Why-focused input), not the downstream implementation or execution handoff.
 
 Follow these principles:
+
 - **State Why, not How.** Describe the problem and the desired outcome; leave the implementation to the party doing the work. Prescribing a solution hides the real need and rules out better options.
 - **Quantify the pain.** Back the problem with evidence — frequency, time cost, blast radius, money — so its importance can be judged, not guessed.
 - **Make acceptance result-oriented.** Define success as observable behavior or outcomes, not internal mechanisms or specific APIs.
@@ -18,6 +19,7 @@ Follow these principles:
 ## When to use
 
 Use this skill when the task is to:
+
 - write a feature request, bug report, or refactor proposal for a project;
 - turn a rough need into a well-framed request an executor can later pick up;
 - decide whether an incoming request is worth doing and well-formed;
@@ -36,10 +38,10 @@ If the request type is unclear, infer the most likely one from the input and sta
 
 Classify the ask before writing or judging it — each type emphasizes different fields of the shared rubric. See `references/request-types.md` for the full taxonomy, the concept distinctions (Feature Request vs Problem Statement / Proposal-RFC / PRD), and the form-selection decision tree.
 
-| Ask | Type | Core question |
-| --- | --- | --- |
-| Add or change a capability | Feature Request | "What capability is missing?" |
-| Something is broken | Bug Report | "What is not working?" |
+| Ask                                          | Type              | Core question                           |
+| -------------------------------------------- | ----------------- | --------------------------------------- |
+| Add or change a capability                   | Feature Request   | "What capability is missing?"           |
+| Something is broken                          | Bug Report        | "What is not working?"                  |
 | Improve internal quality, behavior unchanged | Refactor Proposal | "What blocks maintenance or evolution?" |
 
 A change request is a Why-focused input: it states the problem and the desired outcome, not how to build it. See `references/request-types.md` for how the request hands off downstream.
@@ -60,7 +62,7 @@ Pick the path from the task, then converge on the shared rubric.
 
 1. **Check for prior art.** Search existing requests for duplicates or related discussion before evaluating; if it duplicates an open request, mark it and point there.
 2. **Judge against the rubric.** Is the problem real and quantified? Is the scope bounded? Are the acceptance criteria result-oriented rather than locked to one implementation? Is this the right form and venue?
-3. **Decide.** Assign one decision — **accept**, **reject**, **needs-info**, or **duplicate** — with a priority and a brief rationale. For *needs-info*, name the specific rubric fields that are missing. See `references/triage.md`.
+3. **Decide.** Assign one decision — **accept**, **reject**, **needs-info**, or **duplicate** — with a priority and a brief rationale. For _needs-info_, name the specific rubric fields that are missing. See `references/triage.md`.
 
 ### Converge: the rubric
 
@@ -69,7 +71,7 @@ Both paths turn on the same lens (the principles above): authoring builds a requ
 ## Output
 
 - **Authoring** — the completed change-request artifact in Markdown (from the matching template), ready for the user to file or post. Note the chosen type and venue, and call out any rubric field left thin because the input did not cover it.
-- **Triage** — the decision (accept / reject / needs-info / duplicate) with priority and rationale, tied to the rubric. For *needs-info*, list the exact questions or fields the requester must supply.
+- **Triage** — the decision (accept / reject / needs-info / duplicate) with priority and rationale, tied to the rubric. For _needs-info_, list the exact questions or fields the requester must supply.
 
 ## References
 

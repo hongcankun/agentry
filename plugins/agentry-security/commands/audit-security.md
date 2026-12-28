@@ -38,6 +38,7 @@ If authorization, scope, or the target trust boundary is unclear, ask one concis
 ## Output
 
 Return:
+
 - a scope and threat-model summary;
 - findings grouped by severity, each with location, vulnerability class, exploit scenario, impact, and concrete remediation;
 - validation evidence, including checks run, skipped, or blocked;

@@ -21,12 +21,12 @@ Code review, integrated review orchestration, test-engineering, and review-publi
 
 ## Components
 
-| Type | Components |
-| --- | --- |
-| Skills | [`code-review`](./skills/code-review/SKILL.md), [`test-engineering`](./skills/test-engineering/SKILL.md), [`review-publishing`](./skills/review-publishing/SKILL.md), [`integrated-review`](./skills/integrated-review/SKILL.md) |
-| Subagents | [`code-reviewer`](./agents/code-reviewer.md), [`test-engineer`](./agents/test-engineer.md) |
-| Commands | [`review-code`](./commands/review-code.md), [`review-pr`](./commands/review-pr.md), [`improve-tests`](./commands/improve-tests.md), [`run-quality-gate`](./commands/run-quality-gate.md), [`publish-review`](./commands/publish-review.md) |
-| Rules | [`code-quality/code-review`](../../rules/code-quality/code-review.md), [`code-quality/code-style`](../../rules/code-quality/code-style.md), [`code-quality/testing`](../../rules/code-quality/testing.md) |
+| Type      | Components                                                                                                                                                                                                                                 |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Skills    | [`code-review`](./skills/code-review/SKILL.md), [`test-engineering`](./skills/test-engineering/SKILL.md), [`review-publishing`](./skills/review-publishing/SKILL.md), [`integrated-review`](./skills/integrated-review/SKILL.md)           |
+| Subagents | [`code-reviewer`](./agents/code-reviewer.md), [`test-engineer`](./agents/test-engineer.md)                                                                                                                                                 |
+| Commands  | [`review-code`](./commands/review-code.md), [`review-pr`](./commands/review-pr.md), [`improve-tests`](./commands/improve-tests.md), [`run-quality-gate`](./commands/run-quality-gate.md), [`publish-review`](./commands/publish-review.md) |
+| Rules     | [`code-quality/code-review`](../../rules/code-quality/code-review.md), [`code-quality/code-style`](../../rules/code-quality/code-style.md), [`code-quality/testing`](../../rules/code-quality/testing.md)                                  |
 
 ## Install
 

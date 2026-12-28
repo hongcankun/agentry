@@ -60,14 +60,14 @@ The script supports two delivery channels: `marketplace`, which calls the target
 
 Agentry currently ships **6 plugins** with **45 components**: 17 skills, 4 subagents, 17 commands, and 7 rules. Use `python3 scripts/agentry.py inventory --details` for the full manifest-derived inventory.
 
-| Plugin | Version | Best for | Skills | Agents | Commands | Rules |
-| --- | --- | --- | ---: | ---: | ---: | ---: |
-| [`agentry-code-quality`](./plugins/agentry-code-quality) | 0.13.2 | Code review, integrated review, test design, review publishing, and pre-merge quality gates. | 4 | 2 | 5 | 3 |
-| [`agentry-security`](./plugins/agentry-security) | 0.4.2 | Threat-driven audits for auth, user input, file/network access, crypto, secrets, payments, and other sensitive code. | 1 | 1 | 1 | 1 |
-| [`agentry-git`](./plugins/agentry-git) | 0.6.5 | Branching, Conventional Commits, pull requests, merged-branch cleanup, and release flow. | 2 | 0 | 5 | 2 |
-| [`agentry-authoring`](./plugins/agentry-authoring) | 0.5.2 | Creating and reviewing skills, subagents, commands, rules, prompt templates, plugins, and marketplaces. | 7 | 1 | 1 | 1 |
-| [`agentry-docs`](./plugins/agentry-docs) | 0.3.1 | Accurate README creation and maintenance for software repositories. | 1 | 0 | 1 | 0 |
-| [`agentry-collaboration`](./plugins/agentry-collaboration) | 0.2.2 | Authoring and triaging collaboration artifacts across the change lifecycle: change requests that frame the Why, and design proposals or RFCs that answer the How. | 2 | 0 | 4 | 0 |
+| Plugin                                                     | Version | Best for                                                                                                                                                          | Skills | Agents | Commands | Rules |
+| ---------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | -----: | -----: | -------: | ----: |
+| [`agentry-code-quality`](./plugins/agentry-code-quality)   | 0.13.3  | Code review, integrated review, test design, review publishing, and pre-merge quality gates.                                                                      |      4 |      2 |        5 |     3 |
+| [`agentry-security`](./plugins/agentry-security)           | 0.4.3   | Threat-driven audits for auth, user input, file/network access, crypto, secrets, payments, and other sensitive code.                                              |      1 |      1 |        1 |     1 |
+| [`agentry-git`](./plugins/agentry-git)                     | 0.6.6   | Branching, Conventional Commits, pull requests, merged-branch cleanup, and release flow.                                                                          |      2 |      0 |        5 |     2 |
+| [`agentry-authoring`](./plugins/agentry-authoring)         | 0.5.3   | Creating and reviewing skills, subagents, commands, rules, prompt templates, plugins, and marketplaces.                                                           |      7 |      1 |        1 |     1 |
+| [`agentry-docs`](./plugins/agentry-docs)                   | 0.3.2   | Accurate README creation and maintenance for software repositories.                                                                                               |      1 |      0 |        1 |     0 |
+| [`agentry-collaboration`](./plugins/agentry-collaboration) | 0.2.3   | Authoring and triaging collaboration artifacts across the change lifecycle: change requests that frame the Why, and design proposals or RFCs that answer the How. |      2 |      0 |        4 |     0 |
 
 ### Choosing Plugins
 
@@ -109,14 +109,15 @@ For agent-extension changes, install [`agentry-authoring`](./plugins/agentry-aut
 - [`scripts/tests/`](./scripts/tests) — stdlib-only (`unittest`) tests for `scripts/agentry.py`.
 - [`justfile`](./justfile) — shared maintenance tasks for local development and CI.
 
-Local maintenance requires Python 3 and [`just`](https://github.com/casey/just#installation).
+Local development requires Python 3.11+, Node.js 22+ (LTS recommended), and [`just`](https://github.com/casey/just#installation). Run `just setup` to install development tools locally.
 
 Regenerate packaging after manifest or extension changes, and run the repository checks before opening a PR:
 
 ```bash
 just                # list available tasks
+just fix            # format sources and apply automatic lint fixes
 just generate       # regenerate packaging and derived skill references
-just check          # run packaging validation and maintenance CLI tests
+just check          # run static checks, packaging validation, tests, and coverage
 ```
 
 ## Versioning
@@ -126,10 +127,10 @@ Versions live in [`agentry.json`](./agentry.json) and propagate to generated pac
 - **Per-plugin `version`** controls delivery through plugin marketplaces. Bump only plugins whose installable content changed: patch for fixes and clarifications, minor for added capabilities, and major for breaking changes after `1.0.0`. While a plugin is still `0.x`, breaking changes may use a minor bump.
 - **Top-level `version`** is the project release snapshot used for git tags such as `vX.Y.Z`. Bump it only in explicit release-prep changes, based on the most severe plugin, catalog, or CLI change included in the release.
 
-| Bump | When the release's worst change is… |
-| --- | --- |
-| **patch** | only fixes — a plugin's per-plugin **patch**, or an `agentry.py` fix |
-| **minor** | something **added** — a plugin's new component (per-plugin **minor**), a plugin **added**, or a new `agentry.py` capability (new flag, channel, or subcommand) |
+| Bump      | When the release's worst change is…                                                                                                                                           |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **patch** | only fixes — a plugin's per-plugin **patch**, or an `agentry.py` fix                                                                                                          |
+| **minor** | something **added** — a plugin's new component (per-plugin **minor**), a plugin **added**, or a new `agentry.py` capability (new flag, channel, or subcommand)                |
 | **major** | after `1.0.0`, something **removed, renamed, or breaking** — a plugin's per-plugin **major**, a plugin **removed or renamed**, or a breaking `agentry.py` CLI/behavior change |
 
 Normal change PRs bump only affected per-plugin versions and regenerate packaging. Release-prep PRs bump the top-level project `version`, update [`CHANGELOG.md`](./CHANGELOG.md) with `git-cliff --tag vX.Y.Z --output CHANGELOG.md`, and regenerate packaging if the manifest changed.

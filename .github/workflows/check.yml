@@ -9,6 +9,22 @@ permissions:
   contents: read
 
 jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - uses: extractions/setup-just@v4
+        with:
+          just-version: '^1.60.0'
+      - run: just setup
+      - run: just check-static
+
   packaging:
     runs-on: ubuntu-latest
     steps:
@@ -32,3 +48,23 @@ jobs:
         with:
           just-version: '^1.60.0'
       - run: just check-tests
+
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - uses: extractions/setup-just@v4
+        with:
+          just-version: '^1.60.0'
+      - run: just setup
+      - run: just check-coverage
+      - uses: actions/upload-artifact@v6
+        with:
+          name: coverage
+          path: reports/coverage/html

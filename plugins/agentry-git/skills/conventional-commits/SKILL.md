@@ -5,11 +5,12 @@ description: Create commits that follow the Conventional Commits specification. 
 
 # Conventional Commits
 
-Create or modify commits to follow the Conventional Commits specification (https://www.conventionalcommits.org/).
+Create or modify commits to follow the Conventional Commits specification (<https://www.conventionalcommits.org/>).
 
 ## When to use
 
 Use this skill when the task is to:
+
 - create a new commit following conventional commits;
 - rewrite an existing commit's message to follow conventional commits;
 - validate if a commit message follows conventional commits.
@@ -26,7 +27,7 @@ Keep each commit focused on a single logical change. A commit should do one thin
 
 A Conventional Commit message has the following structure:
 
-```
+```text
 <type>(<scope>): <description>
 
 [optional body]
@@ -37,6 +38,7 @@ A Conventional Commit message has the following structure:
 ### Type (required)
 
 `feat` and `fix` are the only types the spec defines; other types MAY be used and carry no implicit SemVer effect. These are the common, recommended types (prefer an existing one over inventing new vocabulary):
+
 - `feat`: A new feature
 - `fix`: A bug fix
 - `docs`: Documentation only changes

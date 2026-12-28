@@ -42,6 +42,7 @@ If the base branch is unclear, the current branch has uncommitted changes, or pu
 ## Output
 
 Return:
+
 - the target base branch and current branch;
 - the proposed or created PR title and body;
 - the push/PR URL when created;

@@ -167,7 +167,14 @@ COMPONENT_TITLE = {"rules": "Rules", "skills": "Skills", "agents": "Agents", "co
 
 FILE_REPORT_TAGS = {"missing", "synced", "stale"}
 PLUGIN_REPORT_TAGS = {
-    "unknown", "added", "installed", "missing", "absent", "kept", "skipped", "failed",
+    "unknown",
+    "added",
+    "installed",
+    "missing",
+    "absent",
+    "kept",
+    "skipped",
+    "failed",
 }
 PLUGIN_INSTALL_ACTION_TAGS = {"would install", "installed", "would add", "added"}
 PLUGIN_REMOVE_ACTION_TAGS = {"would remove", "removed"}
@@ -505,10 +512,20 @@ def plugin_row(tag, name, width=None, note=None):
     coloring so ANSI codes do not throw off alignment.
     """
     if width is None:
-        width = max(len(t) for t in (
-            "unknown", "missing", "absent", "added", "installed", "removed",
-            "kept", "skipped", "failed",
-        ))
+        width = max(
+            len(t)
+            for t in (
+                "unknown",
+                "missing",
+                "absent",
+                "added",
+                "installed",
+                "removed",
+                "kept",
+                "skipped",
+                "failed",
+            )
+        )
     cell = colorize(f"{tag:<{width}}", PLUGIN_TAG_COLOR.get(tag, "cyan"))
     line = f"{indent()}{cell} {name}"
     if note:
@@ -576,6 +593,7 @@ def print_grouped_report(plan, label_width):
 
 
 # ---- inventory --------------------------------------------------------------
+
 
 def inventory_entries(plugin, components, include_paths=False):
     """Return manifest component entries for one plugin."""
@@ -749,8 +767,17 @@ def confirm_action(question):
     'all'/'none' let the caller apply the same answer to every remaining item
     without prompting again. Only call when interactive. Self-erases on a TTY.
     """
-    replies = {"": "yes", "y": "yes", "yes": "yes", "n": "no", "no": "no",
-               "a": "all", "all": "all", "q": "none", "none": "none"}
+    replies = {
+        "": "yes",
+        "y": "yes",
+        "yes": "yes",
+        "n": "no",
+        "no": "no",
+        "a": "all",
+        "all": "all",
+        "q": "none",
+        "none": "none",
+    }
     prompt = f"{colorize(question, 'cyan')} {colorize('[Y/n/a/q]', 'dim')} "
     printed = 0
     while True:
@@ -956,7 +983,7 @@ def _parse_list_names(text):
         stripped = raw.strip()
         first = stripped.split(None, 1)[0]
         if first in ("✓", "✗"):
-            rest = stripped[len(first):].strip()
+            rest = stripped[len(first) :].strip()
             if rest:
                 names.add(rest.split()[0])
     return names
@@ -981,7 +1008,7 @@ def _parse_plugin_origins(text):
             continue
         first = stripped.split(None, 1)[0]
         if first in ("✓", "✗"):
-            rest = stripped[len(first):].strip()
+            rest = stripped[len(first) :].strip()
             current = rest.split()[0] if rest else None
             continue
         if stripped.lower().startswith("from ") and current is not None:
@@ -1096,6 +1123,7 @@ def orchestrate_confirm(question, args, interactive, bulk=None):
 # headers above slow CLI queries and makes dry-run previews use the same
 # aligned row format as real actions.
 
+
 def report_plugin_state(args, manifest, plugins, label_width=None):
     """Phase 1: print a "Plugins" section describing current state (read-only).
 
@@ -1113,7 +1141,11 @@ def report_plugin_state(args, manifest, plugins, label_width=None):
     snapshot = empty_plugin_state(binary)
     if binary is None:
         plugin_section_header()
-        print(plugin_row("unknown", f"marketplace {mkt}", width=label_width, note=f"{TOOL_BINARIES[args.tool]} not on PATH"))
+        print(
+            plugin_row(
+                "unknown", f"marketplace {mkt}", width=label_width, note=f"{TOOL_BINARIES[args.tool]} not on PATH"
+            )
+        )
         for plugin in plugins:
             print(plugin_row("unknown", plugin["name"], width=label_width, note="cannot query"))
         return snapshot
@@ -1124,7 +1156,14 @@ def report_plugin_state(args, manifest, plugins, label_width=None):
     if not mkt_ok:
         print(plugin_row("unknown", f"marketplace {mkt}", width=label_width, note="query failed"))
     else:
-        print(plugin_row("added" if mkt in markets else "missing", f"marketplace {mkt}", width=label_width, note="marketplace" if mkt in markets else None))
+        print(
+            plugin_row(
+                "added" if mkt in markets else "missing",
+                f"marketplace {mkt}",
+                width=label_width,
+                note="marketplace" if mkt in markets else None,
+            )
+        )
     for plugin in plugins:
         name = plugin["name"]
         if not list_ok:
@@ -1206,7 +1245,9 @@ def act_on_plugins_install(args, manifest, plugins, interactive, action_width, s
             rows.append(plugin_row("skipped", name, action_width, "declined"))
             continue
         # Confirm already passed, so tell trae's install not to prompt again.
-        ok, _, err = run_tool_command(binary, build_install_args(args.tool, ref, assume_yes=True), args.dry_run, capture=True)
+        ok, _, err = run_tool_command(
+            binary, build_install_args(args.tool, ref, assume_yes=True), args.dry_run, capture=True
+        )
         if ok:
             label = "would install" if args.dry_run else "installed"
             rows.append(plugin_row(label, name, action_width))
@@ -1272,9 +1313,14 @@ def act_on_plugins_uninstall(args, manifest, plugins, interactive, action_width,
         unresolved += 1
         rows.append(plugin_row("kept", f"marketplace {mkt}", action_width, "could not verify remaining plugins"))
     elif remaining:
-        rows.append(plugin_row("kept", f"marketplace {mkt}", action_width,
-                               f"{len(remaining)} {BRAND} plugin(s) still installed"))
-    elif orchestrate_confirm(f"{indent()}no {BRAND} plugins remain; remove marketplace '{mkt}'?", args, interactive, bulk=bulk):
+        rows.append(
+            plugin_row(
+                "kept", f"marketplace {mkt}", action_width, f"{len(remaining)} {BRAND} plugin(s) still installed"
+            )
+        )
+    elif orchestrate_confirm(
+        f"{indent()}no {BRAND} plugins remain; remove marketplace '{mkt}'?", args, interactive, bulk=bulk
+    ):
         ok, _, err = run_tool_command(
             binary,
             ["plugin", "marketplace", "remove", mkt] + removal_confirm_flags(args.tool),
@@ -1394,11 +1440,11 @@ def file_action_labels(action, args):
 def report_label_width(action, args):
     """Shared tag-column width for plugin/file state and action rows."""
     all_labels = (
-        set(file_action_labels(action, args)) |
-        FILE_REPORT_TAGS |
-        PLUGIN_REPORT_TAGS |
-        PLUGIN_INSTALL_ACTION_TAGS |
-        PLUGIN_REMOVE_ACTION_TAGS
+        set(file_action_labels(action, args))
+        | FILE_REPORT_TAGS
+        | PLUGIN_REPORT_TAGS
+        | PLUGIN_INSTALL_ACTION_TAGS
+        | PLUGIN_REMOVE_ACTION_TAGS
     )
     return max(len(t) for t in all_labels)
 
@@ -1568,7 +1614,8 @@ def cmd_install(args):
     else:
         section_cb = None
     plan, label_width = print_header(
-        args, base, components, "status" if args.status else "install", section_cb, channel)
+        args, base, components, "status" if args.status else "install", section_cb, channel
+    )
     if plan is None:
         return 0
 
@@ -1635,14 +1682,19 @@ def cmd_install(args):
     # (in plugin selection order). The missing-binary case is guarded above.
     if marketplace and not args.status:
         plugin_unresolved, plugin_action_rows = act_on_plugins_install(
-            args, manifest, selected, interactive, label_width,
+            args,
+            manifest,
+            selected,
+            interactive,
+            label_width,
             state=plugin_state["snapshot"],
             bulk=bulk,
         )
         # On --dry-run, a missing tool binary (reported in the state phase as
         # "unknown") is unavailable info, not a declined action.
         plugin_unresolved = suppress_missing_binary_dry_run_unresolved(
-            args, plugin_state["snapshot"], plugin_unresolved)
+            args, plugin_state["snapshot"], plugin_unresolved
+        )
         acted.extend(plugin_action_rows)
         merge_plugin_install_counts(counts, plugin_action_rows, label_width)
 
@@ -1668,8 +1720,9 @@ def cmd_install(args):
         ]
         if counts["skipped"] or plugin_unresolved:
             parts.append(colorize(f"{counts['skipped'] + plugin_unresolved} skipped", "dim"))
-    unresolved = (args.status and any(needs_action(s) for *_, s in plan)) or \
-        (not args.status and (counts["skipped"] > 0 or plugin_unresolved > 0))
+    unresolved = (args.status and any(needs_action(s) for *_, s in plan)) or (
+        not args.status and (counts["skipped"] > 0 or plugin_unresolved > 0)
+    )
     mark = ("⚠️  " if unresolved else "✅ ") if _USE_EMOJI else ""
     print(mark + colorize("Summary: ", "cyan") + ", ".join(parts))
     if should_report_plugins(args, marketplace):
@@ -1726,9 +1779,7 @@ def cmd_uninstall(args):
         owned = state in ("linked", "copied-current")
         if not owned and not args.force:
             kept_tag = colorize(f"{'kept':<{label_width}}", "yellow")
-            acted.append(
-                f"{indent()}{kept_tag} {rel}" + colorize("  (drifted; use --force to remove)", "dim")
-            )
+            acted.append(f"{indent()}{kept_tag} {rel}" + colorize("  (drifted; use --force to remove)", "dim"))
             counts["skipped"] += 1
             continue
 
@@ -1759,14 +1810,19 @@ def cmd_uninstall(args):
 
     if marketplace:
         plugin_unresolved, plugin_action_rows = act_on_plugins_uninstall(
-            args, manifest, selected, interactive, label_width,
+            args,
+            manifest,
+            selected,
+            interactive,
+            label_width,
             state=plugin_state["snapshot"],
             bulk=bulk,
         )
         # On --dry-run, a missing tool binary (reported in the state phase as
         # "unknown") is unavailable info, not a declined action.
         plugin_unresolved = suppress_missing_binary_dry_run_unresolved(
-            args, plugin_state["snapshot"], plugin_unresolved)
+            args, plugin_state["snapshot"], plugin_unresolved
+        )
         acted.extend(plugin_action_rows)
         merge_plugin_remove_counts(counts, plugin_action_rows, label_width)
 
@@ -1786,6 +1842,7 @@ def cmd_uninstall(args):
 
 
 # ---- generate ---------------------------------------------------------------
+
 
 def generated_note(tool):
     return f"GENERATED from {manifest_label()} by '{cli_name()} generate {tool}'. Do not edit by hand."
@@ -1910,7 +1967,7 @@ def strip_frontmatter(text):
     end = text.find("\n---\n", 4)
     if end == -1:
         return text
-    return text[end + len("\n---\n"):].lstrip("\n")
+    return text[end + len("\n---\n") :].lstrip("\n")
 
 
 # Paired HTML-comment markers that fence content out of a derived skill
@@ -1934,7 +1991,7 @@ def strip_excluded_blocks(text):
         close = text.find(EXCLUDE_END, start)
         if close == -1:
             sys.exit(f"error: unterminated '{EXCLUDE_BEGIN}' (missing '{EXCLUDE_END}')")
-        text = text[:start].rstrip("\n") + "\n\n" + text[close + len(EXCLUDE_END):].lstrip("\n")
+        text = text[:start].rstrip("\n") + "\n\n" + text[close + len(EXCLUDE_END) :].lstrip("\n")
     return text.rstrip("\n") + "\n"
 
 
@@ -1970,10 +2027,7 @@ def generate_skill_references(manifest, check, changed):
             skill_name = validate_path_fragment(skill, "skill name", allow_nested=False)
             for rule_rel in rules:
                 rule_path = validate_path_fragment(rule_rel, "skillReferences rule path", allow_nested=True)
-                dest = (
-                    PLUGINS_DIR / plugin_name / "skills" / skill_name
-                    / "references" / Path(rule_path).name
-                )
+                dest = PLUGINS_DIR / plugin_name / "skills" / skill_name / "references" / Path(rule_path).name
                 write_or_check(dest, build_skill_reference(rule_rel), check, changed)
 
 
@@ -2070,8 +2124,7 @@ def add_selection_args(parser, *, writes):
     parser.add_argument(
         "--tool",
         choices=sorted(TOOL_TARGETS),
-        help="Target AI coding tool. Optional when running interactively (you will be "
-        "prompted); required otherwise.",
+        help="Target AI coding tool. Optional when running interactively (you will be prompted); required otherwise.",
     )
     parser.add_argument(
         "--plugin",
@@ -2102,7 +2155,8 @@ def add_selection_args(parser, *, writes):
         "--defaults",
         action="store_true",
         help="Skip the interactive selection prompts (plugin/component"
-        + ("/symlink" if writes else "") + ") and use their defaults. Flags you pass still override.",
+        + ("/symlink" if writes else "")
+        + ") and use their defaults. Flags you pass still override.",
     )
     add_color_arg(parser)
 
@@ -2147,11 +2201,14 @@ def main(argv=None, *, repo_root=None, manifest_name=DEFAULT_MANIFEST_NAME, prog
     p_install.add_argument("--dry-run", action="store_true", help="Show what would be installed without writing.")
     p_install.add_argument("--force", action="store_true", help="Overwrite existing files at the destination.")
     p_install.add_argument(
-        "--yes", "-y", action="store_true",
+        "--yes",
+        "-y",
+        action="store_true",
         help="Assume yes: install missing and update stale items without prompting.",
     )
     p_install.add_argument(
-        "--symlink", action="store_true",
+        "--symlink",
+        action="store_true",
         help="Symlink components back to this checkout instead of copying, so they track the "
         "source with no drift. The link target is relative. Not portable to Windows checkouts.",
     )
@@ -2171,7 +2228,13 @@ def main(argv=None, *, repo_root=None, manifest_name=DEFAULT_MANIFEST_NAME, prog
     p_status = sub.add_parser("status", help=status_help, description=status_help)
     add_selection_args(p_status, writes=False)
     p_status.set_defaults(
-        func=cmd_install, status=True, dry_run=False, force=False, yes=False, symlink=False, source=None,
+        func=cmd_install,
+        status=True,
+        dry_run=False,
+        force=False,
+        yes=False,
+        symlink=False,
+        source=None,
     )
 
     uninstall_help = "Remove components this tool installed."
@@ -2179,11 +2242,13 @@ def main(argv=None, *, repo_root=None, manifest_name=DEFAULT_MANIFEST_NAME, prog
     add_selection_args(p_uninstall, writes=False)
     p_uninstall.add_argument("--dry-run", action="store_true", help="Show what would be removed without deleting.")
     p_uninstall.add_argument(
-        "--force", action="store_true",
+        "--force",
+        action="store_true",
         help="Also remove drifted items (copied-stale/stale-link) that may not be ours.",
     )
     p_uninstall.add_argument(
-        "--yes", "-y", action="store_true", help="Assume yes: remove owned items without prompting.")
+        "--yes", "-y", action="store_true", help="Assume yes: remove owned items without prompting."
+    )
     p_uninstall.add_argument(
         "--source",
         choices=("marketplace", "checkout"),
@@ -2214,11 +2279,16 @@ def main(argv=None, *, repo_root=None, manifest_name=DEFAULT_MANIFEST_NAME, prog
     generate_help = f"Regenerate per-tool packaging from {manifest_label()}."
     p_generate = sub.add_parser("generate", help=generate_help, description=generate_help)
     p_generate.add_argument(
-        "target", nargs="?", choices=("claude", "trae", "all"), default="all", metavar="<target>",
+        "target",
+        nargs="?",
+        choices=("claude", "trae", "all"),
+        default="all",
+        metavar="<target>",
         help="Which packaging to generate: claude, trae, or all (default: all).",
     )
     p_generate.add_argument(
-        "--check", action="store_true",
+        "--check",
+        action="store_true",
         help="Verify generated files are up to date without writing; exit 1 if not.",
     )
     add_color_arg(p_generate)

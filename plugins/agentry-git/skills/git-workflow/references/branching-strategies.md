@@ -30,11 +30,11 @@ Best for: scheduled, versioned releases; software shipped to customers in distin
 
 ## Selection guide
 
-| Strategy     | Team size      | Release cadence        | Best for                                   |
-| ------------ | -------------- | ---------------------- | ------------------------------------------ |
-| GitHub Flow  | Small–medium   | Continuous             | Most projects, web apps                    |
-| Trunk-Based  | Any (with CI)  | Continuous / on-demand | High-velocity teams, strong test coverage  |
-| GitFlow      | Medium–large   | Scheduled / versioned  | Versioned products, enterprise releases    |
+| Strategy    | Team size     | Release cadence        | Best for                                  |
+| ----------- | ------------- | ---------------------- | ----------------------------------------- |
+| GitHub Flow | Small–medium  | Continuous             | Most projects, web apps                   |
+| Trunk-Based | Any (with CI) | Continuous / on-demand | High-velocity teams, strong test coverage |
+| GitFlow     | Medium–large  | Scheduled / versioned  | Versioned products, enterprise releases   |
 
 ## Branch naming conventions
 

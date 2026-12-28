@@ -38,6 +38,7 @@ If the review scope, base branch, or desired output format is unclear, ask one c
 ## Output
 
 Return:
+
 - a concise change summary in your own words;
 - findings grouped by severity, each with `file:line`, problem, impact, and suggested fix;
 - validation results, including checks run, skipped, or blocked;

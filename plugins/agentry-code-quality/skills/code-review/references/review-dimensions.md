@@ -32,7 +32,7 @@ Evaluate a change across these dimensions. Weight effort toward the areas where 
 
 - Names clearly convey intent; no misleading or cryptic identifiers.
 - Functions and modules have a single clear responsibility and reasonable size.
-- Comments explain *why* where logic is non-obvious; no commented-out or dead code.
+- Comments explain _why_ where logic is non-obvious; no commented-out or dead code.
 - Consistent with the project's existing style and conventions.
 - No needless complexity, premature abstraction, or copy-paste duplication.
 - No leftover debug statements (`console.log`, prints) or stray TODO/FIXME without a tracking reference.

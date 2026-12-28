@@ -8,6 +8,7 @@ description: Create, update, or review AI subagents (specialized agents an AI co
 Create, update, or review **AI subagents**: specialized agents an AI coding tool can delegate a task to, each with its own focused system prompt, tool access, and isolated context window. Across tools (Claude Code, Cursor, OpenCode, Trae CLI, Codex, and others), a subagent is a Markdown file with YAML frontmatter; the frontmatter holds metadata and the body is the agent's system prompt. The directory and a few frontmatter fields differ per tool.
 
 Follow these principles:
+
 - Give each subagent one clear, narrow responsibility, not a grab-bag of duties.
 - Write a `description` that tells the main agent exactly when to delegate to this subagent.
 - Keep the system prompt focused: define the role, the workflow, and the output contract.
@@ -17,6 +18,7 @@ Follow these principles:
 ## When to use
 
 Use this skill when the task is to:
+
 - create a new subagent from a request, role, or repeated workflow;
 - update or refine an existing subagent's description, prompt, tools, or model;
 - review subagent definition files for clarity, scope, tool access, and overlap.
@@ -24,6 +26,7 @@ Use this skill when the task is to:
 ## Expected input
 
 Provide as much of the following as available:
+
 - which AI tool the subagent targets (Claude Code, Cursor, OpenCode, Trae CLI, Codex, ...);
 - the job the subagent should own and the situations that should trigger it;
 - the workflow, expertise, or constraints the subagent must follow;
@@ -57,6 +60,7 @@ Detect the **target tool** (Claude Code, Cursor, OpenCode, Trae CLI, Codex, ...)
 ### 2. Define the subagent boundary
 
 Clarify:
+
 - the single responsibility this subagent owns;
 - the concrete situations that should trigger delegation to it;
 - the tools and model it needs, and what it should **not** do.
@@ -77,6 +81,7 @@ If the role is too broad, split it into separate, composable subagents.
 Check the subagent against `references/subagent-review-checklist.md`.
 
 At minimum confirm:
+
 - `name` is kebab-case and unique; `description` clearly states when to invoke;
 - the system prompt has a single focus with a clear output contract;
 - tool access is minimal and justified; model choice fits the task;
@@ -86,6 +91,7 @@ At minimum confirm:
 ## References
 
 Read these files when needed:
+
 - `references/tool-conventions.md` — per-tool agent directories (project + user scope) and frontmatter fields for Claude Code, Cursor, OpenCode, Trae CLI, and Codex.
 - `references/subagent-authoring-guidelines.md` — how to write focused subagents, descriptions, tool/model scoping, and design patterns.
 - `references/subagent-review-checklist.md` — checklist for reviewing subagent definition files.

@@ -37,6 +37,7 @@ Selected text, pasted findings, generated reports, or previous conversation cont
 ## Output
 
 Return:
+
 - the review target and detected platform/tooling;
 - the findings source used;
 - the publication mode selected;

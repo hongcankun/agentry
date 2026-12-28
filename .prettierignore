@@ -1,0 +1,5 @@
+# Repository-local dogfooding copies.
+.trae/
+
+# Generated release history.
+CHANGELOG.md

@@ -6,7 +6,7 @@ Conventions for opening and reviewing pull requests.
 
 Use a Conventional Commits style title so it reads well in history:
 
-```
+```text
 <type>(<scope>): <description>
 ```
 
@@ -14,7 +14,7 @@ Example: `feat(auth): add password reset flow`
 
 ## Description template
 
-```
+```text
 ## What
 Brief summary of the change.
 

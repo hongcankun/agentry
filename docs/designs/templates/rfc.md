@@ -1,12 +1,12 @@
 <!-- Agentry RFC template. Copy this file to ../<id>-<short-kebab-title>.md, assign the next ID from ../README.md, fill each section, and delete guidance in parentheses. Use this tier for large, breaking, hard-to-reverse, or cross-team changes. Recap the accepted Why briefly, then spend the length on the How. -->
 
-# Design <id>: <Title>
+# Design (id): (Title)
 
-- **ID:** <id>
+- **ID:** (id)
 - **Form:** RFC
 - **Status:** Draft
-- **Answers:** <link to the accepted change request / issue this designs>
-- **Author(s):** <names>
+- **Answers:** (link to the accepted change request / issue this designs)
+- **Author(s):** (names)
 
 ## Summary
 
@@ -16,7 +16,7 @@
 
 (Restate the core of the accepted change request: the problem and the desired outcome. Link the request under **Answers** above. Recap, do not re-argue; whether to do the work is already decided. Include just enough for a reader to evaluate the design without opening the request.)
 
-**Non-goals:** (what this design explicitly does *not* aim to do: aims deliberately left out of scope, distinct from what the change technically touches. Keep the design from quietly sprawling.)
+**Non-goals:** (what this design explicitly does _not_ aim to do: aims deliberately left out of scope, distinct from what the change technically touches. Keep the design from quietly sprawling.)
 
 ## Current State
 
@@ -30,12 +30,12 @@
 
 (The main options weighed and why the chosen approach wins. Include the "do nothing" or minimal option when it is real. Strawman alternatives fool no one; weigh options that were genuinely viable.)
 
-- **<Alternative A>:** (what it is; why rejected)
-- **<Alternative B>:** (what it is; why rejected)
+- **(Alternative A):** (what it is; why rejected)
+- **(Alternative B):** (what it is; why rejected)
 
 ## Drawbacks
 
-(The costs and downsides of the *chosen* approach: not the roads not taken, but the price of the road taken. Complexity added, constraints imposed, debt incurred. State them plainly; every design has some.)
+(The costs and downsides of the _chosen_ approach: not the roads not taken, but the price of the road taken. Complexity added, constraints imposed, debt incurred. State them plainly; every design has some.)
 
 ## Prior Art
 

@@ -30,12 +30,12 @@ The context window is shared with everything else the agent is doing. Only add c
 
 Pick the form of guidance based on how the agent tends to go wrong. The fix for one failure mode backfires on another.
 
-| Failure mode | Use this form |
-| --- | --- |
-| Knows the rule, skips it under pressure | Prohibition plus a short self-check list of the tempting workarounds |
-| Output has the wrong shape (bloated, buried result) | A positive recipe or contract: state what the output should contain, in order |
-| Omits a required element | A required structural slot in the template the agent fills in |
-| Behavior should be conditional | A conditional keyed to an observable predicate ("when the diff is empty, ...") |
+| Failure mode                                        | Use this form                                                                  |
+| --------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Knows the rule, skips it under pressure             | Prohibition plus a short self-check list of the tempting workarounds           |
+| Output has the wrong shape (bloated, buried result) | A positive recipe or contract: state what the output should contain, in order  |
+| Omits a required element                            | A required structural slot in the template the agent fills in                  |
+| Behavior should be conditional                      | A conditional keyed to an observable predicate ("when the diff is empty, ...") |
 
 State the foundational rationale behind a non-obvious rule so the agent can apply it correctly in cases the rule does not spell out. Discovering the agent's real baseline failure empirically is a separate downstream evaluation stage — write guidance for the failure you can already name, not an imagined one.
 

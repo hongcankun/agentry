@@ -8,6 +8,7 @@ description: Write, update, debug, and review automated tests that cover meaning
 Write, update, debug, and review automated tests that give useful confidence without making the suite brittle. The goal is to cover important behavior with tests that are deterministic, maintainable, and aligned with the project's existing test style.
 
 Follow these principles:
+
 - Test behavior and contracts, not incidental implementation details.
 - Match the project's existing test framework, fixture style, naming, and assertion patterns.
 - Prefer small, focused tests that fail for one clear reason.
@@ -18,6 +19,7 @@ Follow these principles:
 ## When to use
 
 Use this skill when the task is to:
+
 - add tests for new behavior or a bug fix;
 - update tests after production behavior changes;
 - repair failing or flaky tests;
@@ -30,6 +32,7 @@ For broad code review, use the `code-review` skill. For security-specific testin
 ## Expected input
 
 Gather as much of the following as available:
+
 - the behavior, bug, or risk that needs test coverage;
 - the production files and test files involved;
 - the current test command, framework, and fixture conventions;
@@ -77,18 +80,21 @@ When reviewing tests, evaluate them with `references/test-review-checklist.md`. 
 ## Output
 
 For test implementation tasks, report:
+
 - tests added or updated and the behavior they cover;
 - validation commands run and their results;
 - coverage results when measured;
 - any remaining gaps or environment blockers.
 
 For test plans, report:
+
 - the behaviors to cover;
 - recommended test level and files;
 - key cases and fixtures;
 - validation commands to run.
 
 For test reviews, report:
+
 - findings grouped by severity;
 - the test quality or coverage impact;
 - validation evidence when checks were run;

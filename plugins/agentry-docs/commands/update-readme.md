@@ -38,6 +38,7 @@ If the target README, intended audience, or scope of documentation changes is un
 ## Output
 
 Return:
+
 - the README file or files updated;
 - the main sections changed and why;
 - verification performed, skipped, or blocked;

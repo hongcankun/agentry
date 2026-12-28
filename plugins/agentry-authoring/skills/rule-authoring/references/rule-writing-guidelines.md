@@ -26,6 +26,7 @@ Guidance for writing clear, scoped, conflict-free agent rules.
 ## Scope and triggers
 
 State scope explicitly when a rule is conditional:
+
 - by file or path: "In `src/api/**`, ...".
 - by language: "For Python files, ...".
 - by task: "When writing migrations, ...".
