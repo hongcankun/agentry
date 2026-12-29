@@ -105,8 +105,9 @@ For agent-extension changes, install [`agentry-authoring`](./plugins/agentry-aut
 - [`agentry.json`](./agentry.json) — canonical, tool-agnostic manifest. **Edit this**, then regenerate derived files.
 - [`plugins/`](./plugins) — each plugin's skills (`skills/<name>/SKILL.md`), subagents (`agents/<name>.md`), and commands (`commands/<name>.md`).
 - [`rules/`](./rules) — tool-agnostic rules, organized by topic; associated with plugins via the manifest.
-- [`scripts/agentry.py`](./scripts/agentry.py) — maintenance CLI: `install`/`status`/`uninstall` selected plugin components into a tool's directories, report the manifest with `inventory`, and `generate` per-tool packaging from the manifest.
-- [`scripts/tests/`](./scripts/tests) — stdlib-only (`unittest`) tests for `scripts/agentry.py`.
+- [`scripts/agentry.py`](./scripts/agentry.py) — maintenance CLI entry point: `install`/`status`/`uninstall` selected plugin components, report the manifest with `inventory`, `generate` per-tool packaging, and `validate` repository consistency.
+- [`scripts/agentry_lib/`](./scripts/agentry_lib) — implementation modules for CLI parsing, repository context and manifest paths, checkout operations, marketplace adapters, packaging, inventory, and terminal interaction.
+- [`scripts/tests/`](./scripts/tests) — stdlib-only (`unittest`) tests grouped by responsibility, with shared fixtures in `helpers.py` and downstream compatibility tests.
 - [`justfile`](./justfile) — shared maintenance tasks for local development and CI.
 
 Local development requires Python 3.11+, Node.js 22+ (LTS recommended), and [`just`](https://github.com/casey/just#installation). Run `just setup` to install development tools locally.
@@ -119,6 +120,8 @@ just fix            # format sources and apply automatic lint fixes
 just generate       # regenerate packaging and derived skill references
 just check          # run static checks, packaging validation, tests, and coverage
 ```
+
+Downstream catalogs can load `scripts/agentry.py` by file path and call `main(argv, repo_root=..., manifest_name=..., prog=..., brand=...)`. Keep the adjacent `scripts/agentry_lib/` directory when vendoring the entry point. Each call creates its own repository context and terminal state. Internal helpers live in the implementation modules and take a context when needed; `main()` is the supported reuse interface.
 
 ## Versioning
 
